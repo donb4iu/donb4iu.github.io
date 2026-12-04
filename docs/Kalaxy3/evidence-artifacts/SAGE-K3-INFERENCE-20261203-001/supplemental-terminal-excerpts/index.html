@@ -1,0 +1,3454 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="ARM64 and AMD64 homelab architecture, operations, and evidence">
+      
+      
+        <meta name="author" content="Don Buddenbaum">
+      
+      
+        <link rel="canonical" href="https://donb4iu.github.io/docs/Kalaxy3/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001/supplemental-terminal-excerpts/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../rpi4.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Supplemental terminal excerpts - Kalaxy3 K3s Cluster</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#supplemental-terminal-excerpts" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Kalaxy3 K3s Cluster" class="md-header__button md-logo" aria-label="Kalaxy3 K3s Cluster" data-md-component="logo">
+      
+  <img src="../../../rpi4.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Kalaxy3 K3s Cluster
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Supplemental terminal excerpts
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/donb4iu/Kalaxy3" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    donb4iu/Kalaxy3
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Kalaxy3 K3s Cluster" class="md-nav__button md-logo" aria-label="Kalaxy3 K3s Cluster" data-md-component="logo">
+      
+  <img src="../../../rpi4.png" alt="logo">
+
+    </a>
+    Kalaxy3 K3s Cluster
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/donb4iu/Kalaxy3" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    donb4iu/Kalaxy3
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/kalaxy3-sage-capability-intelligence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Capability Intelligence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/kalaxy3-sage-thin-slice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE End-to-End Thin Slice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../evidence/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Evidence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../evidence/current/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Current records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../evidence/legacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historical records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../evidence/migration-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../evidence/sections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browse by section
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../evidence/status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browse by status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../evidence/subjects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browse by subject
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    governance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    governance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../governance/kalaxy3-sage-llm-role-agent-context-architecture-checkpoint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE LLM role-agent shared-context architecture checkpoint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../governance/kalaxy3-sage-operating-contract-enforcement-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validate SAGE mandatory operating-contract enforcement
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--validated"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../governance/sage-objective-dod-bounding-and-resumption-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objective DoD bounding and future-resumption evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infrastructure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Infrastructure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    K3s Homelab
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    K3s Homelab
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/01_Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 K3s Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/02_IP_Address_Plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Address Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/03_Deployment_Order/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Order
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/04_Phased_Deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phased deployment and refinement workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_5" id="__nav_5_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decisions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Decisions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Architecture_Decisions/0001_Three_Server_Control_Plane/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0001: Use Three K3s Server Nodes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Architecture_Decisions/0002_MetalLB_and_Traefik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0002: MetalLB with Traefik
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Architecture_Decisions/0003_Storage_Separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0003: Separate Shared NFS and MinIO Local Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/k3s-install-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 K3s Installation Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Phase_Notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase observations and decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_8" id="__nav_5_1_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runbooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Runbooks/Backup_and_Recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup and Recovery Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Runbooks/headlamp-login-token-instructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headlamp Login Token Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Runbooks/phase-03-network-storage-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 Phase 03 Network and Storage Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Runbooks/phase-04-ui-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 Phase 04 UI Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Runbooks/Phase_00_Site_Survey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 0 Site Survey Runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Runbooks/Troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../Infrastructure/K3s_Homelab/Runbooks/Upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../research/kalaxy3-cost-model-architecture-and-finops-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 Cost Model Architecture and FinOps Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    standards
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    standards
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-mkdocs-evidence-navigation-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 MkDocs Evidence Navigation Process
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--proposed"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-actionable-failure-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE actionable failure contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-architecture-approval-evaluation-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE LLM architecture-approval evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-artifact-promotion-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Immutable Artifact Promotion Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-audit-receipt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE — Signed audit accountability at governed Git closeout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-capability-intelligence-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Capability Intelligence Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-capability-intelligence-workflow-capability-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE Workflow Capability Completeness Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-causal-evidence-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE causal evidence graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-change-discovery-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Change Discovery Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-checkpoint-promotion-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE checkpoint promotion process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-context-assembly-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE context assembly — first bounded evidence discovery adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-context-selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE Context Assembly — Bounded selection and omission challenge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-continuous-improvement-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Continuous-Improvement Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-evidence-orchestration-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Evidence Orchestration Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-evidence-publication-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Evidence Generation and Git Publication Process
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--proposed"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-evidence-record-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Evidence Record Standard
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--proposed"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-evidence-retrieval-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE deterministic evidence retrieval process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-fresh-role-readiness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE fresh-role implementation readiness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-generated-helper-runtime-validation-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 generated-helper runtime-validation process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-intent-to-outcome-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE intent-to-outcome process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-legacy-evidence-projection-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Legacy Evidence Projection Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-llm-semantic-adapter-sop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE LLM Semantic Adapter SOP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-llm-workflow-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE isolated workflow-manager role
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-objective-state-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE objective-state contract — bounded first enforcement slice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-operating-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Mandatory Operating Contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-persistent-llm-objective-context-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE persistent-LLM Architect-objective context process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-portable-stage-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Portable Stage Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-pr-context-continuity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE PR context continuity — additive, advisory-only engineering contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-recovery-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Self-Directing Recovery Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-request-execution-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Request Execution Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-request-planning-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE request-planning process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-semantic-bootstrap-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE semantic-understanding bootstrap process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-thin-slice-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE End-to-End Thin-Slice Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-workflow-primitives-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Workflow Primitives and Composition Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/kalaxy3-sage-workflow-support-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Workflow-Support Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/sage-functional-translation-isolation-v1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE Functional Translation Isolation — bounded first slice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/sage-github-projects-backlog-boundary-v1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE GitHub Projects backlog authority — candidate v1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../standards/sage-persistent-agent-admission-v1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE persistent-agent authority boundary — candidate v1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#failed-rocm-dispatch-and-device-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failed ROCm dispatch and device observation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gpu-parity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU parity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dashboard-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dashboard validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rendered-cost-configuration-and-shell-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rendered cost configuration and shell failure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-tests-and-residency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model tests and residency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controller-and-repository-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controller and repository checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="supplemental-terminal-excerpts">Supplemental terminal excerpts<a class="headerlink" href="#supplemental-terminal-excerpts" title="Permanent link">&para;</a></h1>
+<p>Selected lines from session uploads; original file hashes below are hashes of the full uploaded paste, not of the excerpt. Raw log files referenced by the capture are not available here.</p>
+<h2 id="failed-rocm-dispatch-and-device-observation">Failed ROCm dispatch and device observation<a class="headerlink" href="#failed-rocm-dispatch-and-device-observation" title="Permanent link">&para;</a></h2>
+<p>Source: Pasted text(20261203-050748).txt; SHA-256 34b111010343e5c7d700ba78c4192378575b256b2809db2c5e6eda352d8b3ee5; lines 147-167.
+<div class="highlight"><pre><span></span><code>[ 1844.119807] qualification[9286]: segfault at 34 ip 00007163f3756424 sp 00007fff67a188e0 error 4 in libhsa-runtime64.so.1.18.70101[4e424,7163f3725000+132000] likely on CPU 6 (core 6, socket 0)
+[ 1900.045651] diagnostic[9538]: segfault at 34 ip 0000758f84445424 sp 00007fffca72b920 error 4 in libhsa-runtime64.so.1.18.70101[4e424,758f84414000+132000] likely on CPU 22 (core 6, socket 0)ENTERED MAIN
+START: hipInit(0)
+RESULT: no error
+START: hipGetDeviceCount(&amp;count)
+RESULT: no error
+GPU count: 1
+START: hipSetDevice(0)
+RESULT: no error
+START: hipGetDeviceProperties(&amp;props, 0)
+RESULT: no error
+GPU: AMD Radeon 8060S
+Architecture: gfx1151
+START: hipMemGetInfo(&amp;available, &amp;total)
+RESULT: no error
+GPU total bytes: 103079215104
+GPU free bytes: 102900957184
+START: hipMalloc(&amp;device, sizeof(int))
+RESULT: no error
+START: Kernel dispatch
+timeout: the monitored command dumped corenon-zero return code
+</code></pre></div></p>
+<h2 id="gpu-parity">GPU parity<a class="headerlink" href="#gpu-parity" title="Permanent link">&para;</a></h2>
+<p>Source: Pasted text(20261203-063639).txt; SHA-256 3b5a38053aa135f16fdf841355f86fb7e58d388b5d03c3240ef827868e8a83e4; lines 164-205.
+<div class="highlight"><pre><span></span><code>=== VERIFY ALL THREE GPU METRIC SERIES ===
+Attempt 1: complete=False, fresh=True, textfile_healthy=False
+Attempt 2: complete=False, fresh=True, textfile_healthy=False
+Attempt 3: complete=False, fresh=True, textfile_healthy=False
+Attempt 4: complete=False, fresh=True, textfile_healthy=False
+Attempt 5: complete=False, fresh=True, textfile_healthy=False
+Attempt 6: complete=True, fresh=True, textfile_healthy=False
+Attempt 7: complete=True, fresh=True, textfile_healthy=False
+Attempt 8: complete=True, fresh=True, textfile_healthy=False
+Attempt 9: complete=True, fresh=True, textfile_healthy=False
+Attempt 10: complete=True, fresh=True, textfile_healthy=True
+memory_total_bytes amd64-03 103079215104
+memory_total_bytes amd64-02 12884901888
+memory_total_bytes amd64-01 25769803776
+memory_used_bytes amd64-03 154939392
+memory_used_bytes amd64-02 1048576
+memory_used_bytes amd64-01 17825792
+utilization_ratio amd64-03 0
+utilization_ratio amd64-02 0
+utilization_ratio amd64-01 0
+temperature_celsius amd64-03 27
+temperature_celsius amd64-02 43
+temperature_celsius amd64-01 35
+power_watts amd64-03 5.45
+power_watts amd64-02 13.75
+power_watts amd64-01 28.69
+clock_hertz amd64-03 600000000
+clock_hertz amd64-02 210000000
+clock_hertz amd64-01 210000000
+sample_timestamp_seconds amd64-03 1796279747.572141
+sample_timestamp_seconds amd64-02 1796279747.85097
+sample_timestamp_seconds amd64-01 1796279747.79767
+PASS: Six GPU observations on all three nodes; eight healthy textfile collectors
+NAME       STATUS   ROLES                AGE    VERSION
+amd64-01   Ready    &lt;none&gt;               136d   v1.36.2+k3s1
+amd64-02   Ready    &lt;none&gt;               134d   v1.36.2+k3s1
+amd64-03   Ready    &lt;none&gt;               112m   v1.36.2+k3s1
+arm64-01   Ready    control-plane,etcd   142d   v1.36.2+k3s1
+arm64-02   Ready    control-plane,etcd   142d   v1.36.2+k3s1
+arm64-03   Ready    control-plane,etcd   142d   v1.36.2+k3s1
+arm64-04   Ready    &lt;none&gt;               142d   v1.36.2+k3s1
+arm64-05   Ready    &lt;none&gt;               142d   v1.36.2+k3s1
+</code></pre></div></p>
+<h2 id="dashboard-validation">Dashboard validation<a class="headerlink" href="#dashboard-validation" title="Permanent link">&para;</a></h2>
+<p>Source: Pasted text(20261203-064410).txt; SHA-256 f52a1b99880b7097e6ea21a147d69552484902d2f72002015a4b5d042f867999; lines 1-115.
+<div class="highlight"><pre><span></span><code>=== VERIFY UPDATED READINESS QUERIES ===
+PASS: Ready Nodes
+{} 8
+PASS: Total Nodes
+{} 8
+PASS: Fluent Bit Ready Targets
+{} 8
+=== VERIFY NEW CAPACITY AND SENSOR QUERIES ===
+PASS: Cluster Logical CPU Capacity
+{} 76
+PASS: Cluster OS-visible Memory Capacity
+{} 276424916992
+PASS: Allocatable NVIDIA GPU Devices
+{} 2
+PASS: Allocatable AMD GPU Devices
+{} 1
+PASS: Dedicated K3s Filesystem Capacity
+{&#39;__name__&#39;: &#39;node_filesystem_size_bytes&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;/dev/mapper/ubuntu--vg-k3s--data&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;fstype&#39;: &#39;ext4&#39;, &#39;instance&#39;: &#39;192.168.2.63:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;mountpoint&#39;: &#39;/var/lib/rancher/k3s&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-x64fd&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;} 1622228520960
+PASS: Dedicated K3s Filesystem Available
+{&#39;__name__&#39;: &#39;node_filesystem_avail_bytes&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;/dev/mapper/ubuntu--vg-k3s--data&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;fstype&#39;: &#39;ext4&#39;, &#39;instance&#39;: &#39;192.168.2.63:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;mountpoint&#39;: &#39;/var/lib/rancher/k3s&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-x64fd&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;} 1484456370176
+PASS: GPU Memory Capacity by Device
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_memory_total_bytes&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;0000:c5:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.63:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;Radeon 8060S Graphics&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-03&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-x64fd&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;amd&#39;} 103079215104
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_memory_total_bytes&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.62:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3060&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-02&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-fv2hb&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 12884901888
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_memory_total_bytes&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.61:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3090&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-01&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-nznck&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 25769803776
+PASS: GPU Memory Used by Device
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_memory_used_bytes&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;0000:c5:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.63:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;Radeon 8060S Graphics&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-03&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-x64fd&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;amd&#39;} 154939392
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_memory_used_bytes&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.62:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3060&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-02&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-fv2hb&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 1048576
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_memory_used_bytes&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.61:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3090&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-01&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-nznck&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 17825792
+PASS: GPU Compute Utilization
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_utilization_ratio&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;0000:c5:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.63:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;Radeon 8060S Graphics&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-03&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-x64fd&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;amd&#39;} 0
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_utilization_ratio&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.62:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3060&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-02&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-fv2hb&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 0
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_utilization_ratio&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.61:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3090&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-01&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-nznck&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 0
+PASS: GPU Temperature
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_temperature_celsius&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;0000:c5:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.63:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;Radeon 8060S Graphics&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-03&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-x64fd&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;amd&#39;} 27
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_temperature_celsius&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.62:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3060&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-02&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-fv2hb&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 43
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_temperature_celsius&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.61:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3090&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-01&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-nznck&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 35
+PASS: GPU Reported Power
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_power_watts&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;0000:c5:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.63:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;Radeon 8060S Graphics&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-03&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-x64fd&#39;, &#39;power_scope&#39;: &#39;amdgpu_reported&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;amd&#39;} 5.006
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_power_watts&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.62:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3060&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-02&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-fv2hb&#39;, &#39;power_scope&#39;: &#39;board&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 13.65
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_power_watts&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.61:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3090&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-01&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-nznck&#39;, &#39;power_scope&#39;: &#39;board&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 28.54
+PASS: GPU Graphics Clock
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_clock_hertz&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;0000:c5:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.63:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;Radeon 8060S Graphics&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-03&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-x64fd&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;amd&#39;} 600000000
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_clock_hertz&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.62:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3060&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-02&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-fv2hb&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 210000000
+{&#39;__name__&#39;: &#39;kalaxy3_gpu_clock_hertz&#39;, &#39;container&#39;: &#39;node-exporter&#39;, &#39;device&#39;: &#39;00000000:01:00.0&#39;, &#39;endpoint&#39;: &#39;http-metrics&#39;, &#39;instance&#39;: &#39;192.168.2.61:9100&#39;, &#39;job&#39;: &#39;node-exporter&#39;, &#39;model&#39;: &#39;NVIDIA GeForce RTX 3090&#39;, &#39;namespace&#39;: &#39;observability&#39;, &#39;node&#39;: &#39;amd64-01&#39;, &#39;pod&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter-nznck&#39;, &#39;service&#39;: &#39;kube-prometheus-stack-prometheus-node-exporter&#39;, &#39;vendor&#39;: &#39;nvidia&#39;} 210000000
+=== VERIFY LONGHORN AND KUBECOST PANELS ===
+PASS: Longhorn Storage Utilization
+{} 19.166917677497423
+PASS: Longhorn Volume Actual Size
+{&#39;volume&#39;: &#39;pvc-6730352f-5b00-464e-9b2a-feca9a0e918e&#39;} 17489469440
+{&#39;volume&#39;: &#39;pvc-f635bc5b-c95e-4a63-ae4a-a8c406963b88&#39;} 18483838976
+{&#39;volume&#39;: &#39;pvc-26e32a2e-06a0-4b0b-921f-3ec1048eddf0&#39;} 64356012032
+{&#39;volume&#39;: &#39;pvc-cd68dcf6-f961-4d93-afd3-94e64035a274&#39;} 51503104
+{&#39;volume&#39;: &#39;pvc-5948227a-e4a4-426e-8248-53eb2f445cd5&#39;} 104103936
+{&#39;volume&#39;: &#39;pvc-75885121-8c1b-4024-aaf2-6d341244ea6d&#39;} 6593286144
+{&#39;volume&#39;: &#39;pvc-5824a560-28fb-4d0e-884b-048f2af8c5f8&#39;} 19851599872
+{&#39;volume&#39;: &#39;pvc-b0ce1f55-154d-4d3c-94d8-6439c616360e&#39;} 483917824
+{&#39;volume&#39;: &#39;pvc-d477d9f7-1adb-41be-a9cd-f339042681e6&#39;} 239992832
+{&#39;volume&#39;: &#39;pvc-c4251c6c-7478-4751-86fa-fb49ead2f860&#39;} 1179979776
+PASS: Longhorn Volume Write Throughput
+{&#39;volume&#39;: &#39;pvc-6730352f-5b00-464e-9b2a-feca9a0e918e&#39;} 4096
+{&#39;volume&#39;: &#39;pvc-f635bc5b-c95e-4a63-ae4a-a8c406963b88&#39;} 0
+{&#39;volume&#39;: &#39;pvc-26e32a2e-06a0-4b0b-921f-3ec1048eddf0&#39;} 0
+{&#39;volume&#39;: &#39;pvc-cd68dcf6-f961-4d93-afd3-94e64035a274&#39;} 0
+{&#39;volume&#39;: &#39;pvc-5948227a-e4a4-426e-8248-53eb2f445cd5&#39;} 0
+{&#39;volume&#39;: &#39;pvc-75885121-8c1b-4024-aaf2-6d341244ea6d&#39;} 0
+{&#39;volume&#39;: &#39;pvc-5824a560-28fb-4d0e-884b-048f2af8c5f8&#39;} 0
+{&#39;volume&#39;: &#39;pvc-b0ce1f55-154d-4d3c-94d8-6439c616360e&#39;} 0
+{&#39;volume&#39;: &#39;pvc-d477d9f7-1adb-41be-a9cd-f339042681e6&#39;} 0
+PASS: Kubecost Node Hourly Cost
+{} 1.9996212439727783
+PASS: Kubecost Management Hourly Cost
+{} 0
+PASS: Kubecost CPU Allocation
+{&#39;namespace&#39;: &#39;kubecost&#39;} 9.098427305555575
+PASS: Kubecost Memory Allocation
+{&#39;namespace&#39;: &#39;kubecost&#39;} 37.264946937561035
+PASS: All seven storage/cost queries returned live results
+PASS: Candidate dashboard and contract generated
+=== VALIDATE CANDIDATE ===
+PASS dashboard identity and sidecar ConfigMap
+PASS 32 panel queries match the repository contract
+PASS Longhorn and Kubecost require live results
+Kalaxy3 Grafana operations dashboard validation: PASS
+configmap/kalaxy3-grafana-operations-dashboard configured (server dry run)
+=== PERSIST VALIDATED REPOSITORY ARTIFACTS ===
+ infrastructure/k3s-homelab/inventory/hosts.yml     |   3 +
+ .../k3s-homelab/inventory/ssh_known_hosts          |   1 +
+ .../grafana-operations-alerts-prometheusrule.yml   |   6 +-
+ .../grafana-operations-dashboard-configmap.yml     | 597 ++++++++++++++++++++-
+ .../grafana-operations-dashboard-contract.json     | 170 +++++-
+ .../k3s-homelab/playbooks/prerequisites.yml        |   8 +
+ .../k3s-homelab/playbooks/tasks/observability.yml  |   1 +
+ infrastructure/k3s-homelab/requirements.txt        |   2 +
+ .../scripts/validate-grafana-operations-alerts.py  |   2 +-
+ .../validate-grafana-operations-dashboard.py       |  14 +-
+ 10 files changed, 775 insertions(+), 29 deletions(-)
+=== DEPLOY ONLY EXISTING DASHBOARD CONFIGMAP ===
+configmap/kalaxy3-grafana-operations-dashboard configured
+=== VERIFY LIVE CONFIGMAP AND CONTRACT ===
+PASS dashboard identity and sidecar ConfigMap
+PASS 32 panel queries match the repository contract
+PASS Longhorn and Kubecost require live results
+Kalaxy3 Grafana operations dashboard validation: PASS
+PASS: Live dashboard ConfigMap matches repository
+=== CLUSTER HEALTH ===
+NAME       STATUS   ROLES                AGE    VERSION
+amd64-01   Ready    &lt;none&gt;               136d   v1.36.2+k3s1
+amd64-02   Ready    &lt;none&gt;               134d   v1.36.2+k3s1
+amd64-03   Ready    &lt;none&gt;               119m   v1.36.2+k3s1
+arm64-01   Ready    control-plane,etcd   142d   v1.36.2+k3s1
+arm64-02   Ready    control-plane,etcd   142d   v1.36.2+k3s1
+arm64-03   Ready    control-plane,etcd   142d   v1.36.2+k3s1
+arm64-04   Ready    &lt;none&gt;               142d   v1.36.2+k3s1
+arm64-05   Ready    &lt;none&gt;               142d   v1.36.2+k3s1
+PASS: Dashboard ConfigMap deployment; Grafana rendering remains to be verified
+</code></pre></div></p>
+<h2 id="rendered-cost-configuration-and-shell-failure">Rendered cost configuration and shell failure<a class="headerlink" href="#rendered-cost-configuration-and-shell-failure" title="Permanent link">&para;</a></h2>
+<p>Source: Pasted text(20261203-070030).txt; SHA-256 b664dc07fb1dc325bb976c71aa010592d7e0188660f2022d872d18b451cd7d3b; lines 255-262.
+<div class="highlight"><pre><span></span><code>TASK [Render calibrated Kubecost Helm values] **********************************
+changed: [arm64-01]
+
+PLAY RECAP *********************************************************************
+arm64-01                   : ok=34   changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+=== APPLY CALIBRATION TO EXISTING RELEASE ===
+/Users/dbuddenbaum/Downloads/kalaxy3-kubecost-complete.command: line 165: chart: unbound variable
+</code></pre></div></p>
+<h2 id="model-tests-and-residency">Model tests and residency<a class="headerlink" href="#model-tests-and-residency" title="Permanent link">&para;</a></h2>
+<p>Source: Pasted text(20261203-073141).txt; SHA-256 831dae02fd6c4309027a7fd3bfba2a2c2ce610ae9b84b298b5c9ff6ed616462b; lines 26-239.
+<div class="highlight"><pre><span></span><code>=== qwen3-coder:30b-a3b-q4_K_M: literal ===
+{
+  &quot;model&quot;: &quot;qwen3-coder:30b-a3b-q4_K_M&quot;,
+  &quot;created_at&quot;: &quot;2026-12-03T07:21:36.758838271Z&quot;,
+  &quot;response&quot;: &quot;{\&quot;status\&quot;:\&quot;ready\&quot;,\&quot;count\&quot;:3}&quot;,
+  &quot;done&quot;: true,
+  &quot;done_reason&quot;: &quot;stop&quot;,
+  &quot;total_duration&quot;: 212538465,
+  &quot;load_duration&quot;: 1098031,
+  &quot;prompt_eval_count&quot;: 26,
+  &quot;prompt_eval_cached_count&quot;: 4,
+  &quot;prompt_eval_duration&quot;: 72170000,
+  &quot;eval_count&quot;: 10,
+  &quot;eval_duration&quot;: 133048000
+}
+Generation rate (short sample): 75.16 tok/s
+PASS: literal
+=== qwen3-coder:30b-a3b-q4_K_M: lookup ===
+{
+  &quot;model&quot;: &quot;qwen3-coder:30b-a3b-q4_K_M&quot;,
+  &quot;created_at&quot;: &quot;2026-12-03T07:21:36.983549469Z&quot;,
+  &quot;response&quot;: &quot;{\&quot;code\&quot;: 22}&quot;,
+  &quot;done&quot;: true,
+  &quot;done_reason&quot;: &quot;stop&quot;,
+  &quot;total_duration&quot;: 213494531,
+  &quot;load_duration&quot;: 683042,
+  &quot;prompt_eval_count&quot;: 44,
+  &quot;prompt_eval_cached_count&quot;: 3,
+  &quot;prompt_eval_duration&quot;: 105854000,
+  &quot;eval_count&quot;: 8,
+  &quot;eval_duration&quot;: 102212000
+}
+Generation rate (short sample): 78.27 tok/s
+PASS: lookup
+=== qwen3-coder:30b-a3b-q4_K_M: arithmetic ===
+{
+  &quot;model&quot;: &quot;qwen3-coder:30b-a3b-q4_K_M&quot;,
+  &quot;created_at&quot;: &quot;2026-12-03T07:21:37.267264846Z&quot;,
+  &quot;response&quot;: &quot;{\n  \&quot;total\&quot;: 416,\n  \&quot;remainder\&quot;: 2\n}&quot;,
+  &quot;done&quot;: true,
+  &quot;done_reason&quot;: &quot;stop&quot;,
+  &quot;total_duration&quot;: 269547067,
+  &quot;load_duration&quot;: 1055732,
+  &quot;prompt_eval_count&quot;: 52,
+  &quot;prompt_eval_cached_count&quot;: 51,
+  &quot;prompt_eval_duration&quot;: 13852000,
+  &quot;eval_count&quot;: 19,
+  &quot;eval_duration&quot;: 247345000
+}
+Generation rate (short sample): 76.82 tok/s
+FAIL: arithmetic
+OPEN: Arithmetic model-quality test remains failed
+{
+  &quot;name&quot;: &quot;qwen3-coder:30b-a3b-q4_K_M&quot;,
+  &quot;model&quot;: &quot;qwen3-coder:30b-a3b-q4_K_M&quot;,
+  &quot;size&quot;: 18866430279,
+  &quot;digest&quot;: &quot;06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca&quot;,
+  &quot;details&quot;: {
+    &quot;parent_model&quot;: &quot;&quot;,
+    &quot;format&quot;: &quot;gguf&quot;,
+    &quot;family&quot;: &quot;qwen3moe&quot;,
+    &quot;families&quot;: [
+      &quot;qwen3moe&quot;
+    ],
+    &quot;parameter_size&quot;: &quot;30.5B&quot;,
+    &quot;quantization_level&quot;: &quot;Q4_K_M&quot;
+  },
+  &quot;expires_at&quot;: &quot;2026-12-03T07:31:37.26864086Z&quot;,
+  &quot;size_vram&quot;: 18866430279,
+  &quot;context_length&quot;: 4096
+}
+NAME                          ID              SIZE     PROCESSOR    CONTEXT    UNTIL
+qwen3-coder:30b-a3b-q4_K_M    06c1097efce0    18 GB    100% GPU     4096       9 minutes from now
+
+{
+  &quot;memory_total_bytes&quot;: 103079215104.0,
+  &quot;memory_used_bytes&quot;: 19373547520.0,
+  &quot;utilization_ratio&quot;: 0.0,
+  &quot;temperature_celsius&quot;: 29.0,
+  &quot;power_watts&quot;: 5.978,
+  &quot;clock_hertz&quot;: 606000000.0
+}
+PASS: qwen3-coder:30b-a3b-q4_K_M; basic output and GPU residency verified
+=== PULL llama3.1:70b-instruct-q4_K_M ===
+pulling manifest
+pulling de20d2cf2dc4 0.0%
+pulling de20d2cf2dc4 6.7%
+pulling de20d2cf2dc4 13.4%
+pulling de20d2cf2dc4 20.2%
+pulling de20d2cf2dc4 26.9%
+pulling de20d2cf2dc4 33.5%
+pulling de20d2cf2dc4 40.3%
+pulling de20d2cf2dc4 46.9%
+pulling de20d2cf2dc4 53.8%
+pulling de20d2cf2dc4 60.7%
+pulling de20d2cf2dc4 67.3%
+pulling de20d2cf2dc4 74.1%
+pulling de20d2cf2dc4 81.0%
+pulling de20d2cf2dc4 87.7%
+pulling de20d2cf2dc4 94.3%
+pulling 948af2743fc7 0.0%
+pulling 0ba8f0e314b4 0.0%
+pulling 56bb8bd477a5 0.0%
+pulling 4bde18c49e43 0.0%
+verifying sha256 digest
+writing manifest
+success
+{
+  &quot;name&quot;: &quot;llama3.1:70b-instruct-q4_K_M&quot;,
+  &quot;model&quot;: &quot;llama3.1:70b-instruct-q4_K_M&quot;,
+  &quot;modified_at&quot;: &quot;2026-12-03T07:30:01.381039382Z&quot;,
+  &quot;size&quot;: 42520412561,
+  &quot;digest&quot;: &quot;711a9e8463afd8edd580debd3b5c521521ebe55ba95bb80d576f4149969e07c6&quot;,
+  &quot;details&quot;: {
+    &quot;parent_model&quot;: &quot;&quot;,
+    &quot;format&quot;: &quot;gguf&quot;,
+    &quot;family&quot;: &quot;llama&quot;,
+    &quot;families&quot;: [
+      &quot;llama&quot;
+    ],
+    &quot;parameter_size&quot;: &quot;70.6B&quot;,
+    &quot;quantization_level&quot;: &quot;Q4_K_M&quot;,
+    &quot;context_length&quot;: 131072,
+    &quot;embedding_length&quot;: 8192
+  },
+  &quot;capabilities&quot;: [
+    &quot;completion&quot;,
+    &quot;tools&quot;
+  ]
+}
+=== llama3.1:70b-instruct-q4_K_M: literal ===
+{
+  &quot;model&quot;: &quot;llama3.1:70b-instruct-q4_K_M&quot;,
+  &quot;created_at&quot;: &quot;2026-12-03T07:30:14.147918857Z&quot;,
+  &quot;response&quot;: &quot;{\&quot;status\&quot;:\&quot;ready\&quot;,\&quot;count\&quot;:3}&quot;,
+  &quot;done&quot;: true,
+  &quot;done_reason&quot;: &quot;stop&quot;,
+  &quot;total_duration&quot;: 12749830931,
+  &quot;load_duration&quot;: 10578646865,
+  &quot;prompt_eval_count&quot;: 28,
+  &quot;prompt_eval_cached_count&quot;: 0,
+  &quot;prompt_eval_duration&quot;: 367820000,
+  &quot;eval_count&quot;: 10,
+  &quot;eval_duration&quot;: 1799799000
+}
+Generation rate (short sample): 5.56 tok/s
+PASS: literal
+=== llama3.1:70b-instruct-q4_K_M: lookup ===
+{
+  &quot;model&quot;: &quot;llama3.1:70b-instruct-q4_K_M&quot;,
+  &quot;created_at&quot;: &quot;2026-12-03T07:30:15.88390205Z&quot;,
+  &quot;response&quot;: &quot;{\&quot;code\&quot;: 22}&quot;,
+  &quot;done&quot;: true,
+  &quot;done_reason&quot;: &quot;stop&quot;,
+  &quot;total_duration&quot;: 1724439573,
+  &quot;load_duration&quot;: 517326,
+  &quot;prompt_eval_count&quot;: 43,
+  &quot;prompt_eval_cached_count&quot;: 5,
+  &quot;prompt_eval_duration&quot;: 516847000,
+  &quot;eval_count&quot;: 7,
+  &quot;eval_duration&quot;: 1201567000
+}
+Generation rate (short sample): 5.83 tok/s
+PASS: lookup
+=== llama3.1:70b-instruct-q4_K_M: arithmetic ===
+{
+  &quot;model&quot;: &quot;llama3.1:70b-instruct-q4_K_M&quot;,
+  &quot;created_at&quot;: &quot;2026-12-03T07:30:19.646451766Z&quot;,
+  &quot;response&quot;: &quot;{\n  \&quot;total\&quot;: 17,\n  \&quot;remainder\&quot;: 2\n}&quot;,
+  &quot;done&quot;: true,
+  &quot;done_reason&quot;: &quot;stop&quot;,
+  &quot;total_duration&quot;: 3752768170,
+  &quot;load_duration&quot;: 386020,
+  &quot;prompt_eval_count&quot;: 50,
+  &quot;prompt_eval_cached_count&quot;: 5,
+  &quot;prompt_eval_duration&quot;: 524126999,
+  &quot;eval_count&quot;: 17,
+  &quot;eval_duration&quot;: 3221549000
+}
+Generation rate (short sample): 5.28 tok/s
+FAIL: arithmetic
+OPEN: Arithmetic model-quality test remains failed
+{
+  &quot;name&quot;: &quot;llama3.1:70b-instruct-q4_K_M&quot;,
+  &quot;model&quot;: &quot;llama3.1:70b-instruct-q4_K_M&quot;,
+  &quot;size&quot;: 43490192916,
+  &quot;digest&quot;: &quot;711a9e8463afd8edd580debd3b5c521521ebe55ba95bb80d576f4149969e07c6&quot;,
+  &quot;details&quot;: {
+    &quot;parent_model&quot;: &quot;&quot;,
+    &quot;format&quot;: &quot;gguf&quot;,
+    &quot;family&quot;: &quot;llama&quot;,
+    &quot;families&quot;: [
+      &quot;llama&quot;
+    ],
+    &quot;parameter_size&quot;: &quot;70.6B&quot;,
+    &quot;quantization_level&quot;: &quot;Q4_K_M&quot;
+  },
+  &quot;expires_at&quot;: &quot;2026-12-03T07:40:19.647575466Z&quot;,
+  &quot;size_vram&quot;: 43490192916,
+  &quot;context_length&quot;: 4096
+}
+NAME                            ID              SIZE     PROCESSOR    CONTEXT    UNTIL
+llama3.1:70b-instruct-q4_K_M    711a9e8463af    43 GB    100% GPU     4096       9 minutes from now
+
+{
+  &quot;memory_total_bytes&quot;: 103079215104.0,
+  &quot;memory_used_bytes&quot;: 43961184256.0,
+  &quot;utilization_ratio&quot;: 0.0,
+  &quot;temperature_celsius&quot;: 35.0,
+  &quot;power_watts&quot;: 6.119,
+  &quot;clock_hertz&quot;: 600000000.0
+}
+PASS: llama3.1:70b-instruct-q4_K_M; basic output and GPU residency verified
+PASS: Both AMD basic-output and residency tests; no pod restart
+</code></pre></div></p>
+<h2 id="controller-and-repository-checks">Controller and repository checks<a class="headerlink" href="#controller-and-repository-checks" title="Permanent link">&para;</a></h2>
+<p>Source: Pasted text(20261203-075944).txt; SHA-256 2a744ff9817c2109200888d252239a54c3bb649feaf819158fff760446a8985a; lines 1-43.
+<div class="highlight"><pre><span></span><code>=== VERIFY REPOSITORY AND CONTROLLER ===
+.venv/bin/python scripts/controller-preflight.py --scope core
+PASS repository virtual environment /Users/dbuddenbaum/dvlp/Kalaxy3/infrastructure/k3s-homelab/.venv
+PASS uv 0.11.32 (darwin-amd64)
+PASS uv binary SHA-256 07653d52bc37cecadab5f968aebc27dd5cd0a485c20d9adbff147ba268698bae
+PASS uvx binary SHA-256 1f3ed6259d6c02e466dc49c6d5c57c1ab24e510cc7f611a06b277779cf4c8544
+PASS Python 3.12.4
+PASS ansible-core 2.18.7
+PASS ansible.posix 1.6.2
+PASS community.general 10.3.0
+PASS kubernetes.core 5.1.0
+PASS SSH host trust 8 nodes
+PASS SSH authentication is configured for noninteractive mode
+Kalaxy3 controller preflight (core): PASS
+PASS Kubernetes Python adapter imports
+
+playbook: playbooks/amd-hardware-enablement.yml
+
+playbook: playbooks/amd-local-storage.yml
+
+playbook: playbooks/k3s-worker-admission.yml
+
+playbook: playbooks/amd-gpu.yml
+
+playbook: playbooks/gpu-telemetry.yml
+
+playbook: playbooks/ollama-amd.yml
+
+playbook: playbooks/amd-worker-release.yml
+
+playbook: playbooks/kubecost-calibration-only.yml
+
+playbook: playbooks/prerequisites.yml
+PASS dashboard identity and sidecar ConfigMap
+PASS 32 panel queries match the repository contract
+PASS Longhorn and Kubecost require live results
+Kalaxy3 Grafana operations dashboard validation: PASS
+PASS recording and alert mutation negative tests
+PASS PrometheusRule identity and selection labels
+PASS two SLO recording rules and three actionable alerts
+Kalaxy3 Grafana operations alert validation: PASS
+=== CREATE REVIEWABLE EVIDENCE CANDIDATE ===
+PASS: Candidate evidence prepared: /Users/dbuddenbaum/Downloads/kalaxy3-amd-publication-candidate.json
+</code></pre></div></p>
+<hr />
+<p class="sage-content-updated"><strong>Last content updated:</strong> 2026-12-03</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

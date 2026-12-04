@@ -1,0 +1,5586 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="ARM64 and AMD64 homelab architecture, operations, and evidence">
+      
+      
+        <meta name="author" content="ChatGPT evidence synthesis">
+      
+      
+        <link rel="canonical" href="https://donb4iu.github.io/docs/Kalaxy3/installation/amd64-03-strix-halo-worker-admission/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../rpi4.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Kalaxy3 Strix Halo worker admission and AMD inference qualification - Kalaxy3 K3s Cluster</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kalaxy3-strix-halo-worker-admission-and-amd-inference-qualification" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Kalaxy3 K3s Cluster" class="md-header__button md-logo" aria-label="Kalaxy3 K3s Cluster" data-md-component="logo">
+      
+  <img src="../../rpi4.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Kalaxy3 K3s Cluster
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kalaxy3 Strix Halo worker admission and AMD inference qualification
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/donb4iu/Kalaxy3" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    donb4iu/Kalaxy3
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Kalaxy3 K3s Cluster" class="md-nav__button md-logo" aria-label="Kalaxy3 K3s Cluster" data-md-component="logo">
+      
+  <img src="../../rpi4.png" alt="logo">
+
+    </a>
+    Kalaxy3 K3s Cluster
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/donb4iu/Kalaxy3" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    donb4iu/Kalaxy3
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/kalaxy3-sage-capability-intelligence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Capability Intelligence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/kalaxy3-sage-thin-slice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE End-to-End Thin Slice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../evidence/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Evidence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evidence/current/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Current records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evidence/legacy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historical records
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evidence/migration-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evidence/sections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browse by section
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evidence/status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browse by status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evidence/subjects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browse by subject
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    governance
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    governance
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governance/kalaxy3-sage-llm-role-agent-context-architecture-checkpoint/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE LLM role-agent shared-context architecture checkpoint
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governance/kalaxy3-sage-operating-contract-enforcement-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validate SAGE mandatory operating-contract enforcement
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--validated"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governance/sage-objective-dod-bounding-and-resumption-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objective DoD bounding and future-resumption evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infrastructure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Infrastructure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    K3s Homelab
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    K3s Homelab
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/01_Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 K3s Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/02_IP_Address_Plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IP Address Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/03_Deployment_Order/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Order
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/04_Phased_Deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phased deployment and refinement workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_5" id="__nav_5_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decisions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture Decisions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Architecture_Decisions/0001_Three_Server_Control_Plane/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0001: Use Three K3s Server Nodes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Architecture_Decisions/0002_MetalLB_and_Traefik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0002: MetalLB with Traefik
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Architecture_Decisions/0003_Storage_Separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR 0003: Separate Shared NFS and MinIO Local Storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/k3s-install-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 K3s Installation Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Phase_Notes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase observations and decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_8" id="__nav_5_1_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbooks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Runbooks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Runbooks/Backup_and_Recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup and Recovery Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Runbooks/headlamp-login-token-instructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Headlamp Login Token Instructions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Runbooks/phase-03-network-storage-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 Phase 03 Network and Storage Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Runbooks/phase-04-ui-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 Phase 04 UI Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Runbooks/Phase_00_Site_Survey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 0 Site Survey Runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Runbooks/Troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Infrastructure/K3s_Homelab/Runbooks/Upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrade Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    research
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../research/kalaxy3-cost-model-architecture-and-finops-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 Cost Model Architecture and FinOps Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    standards
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    standards
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-mkdocs-evidence-navigation-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 MkDocs Evidence Navigation Process
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--proposed"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-actionable-failure-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE actionable failure contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-architecture-approval-evaluation-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE LLM architecture-approval evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-artifact-promotion-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Immutable Artifact Promotion Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-audit-receipt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE — Signed audit accountability at governed Git closeout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-capability-intelligence-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Capability Intelligence Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-capability-intelligence-workflow-capability-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE Workflow Capability Completeness Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-causal-evidence-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE causal evidence graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-change-discovery-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Change Discovery Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-checkpoint-promotion-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE checkpoint promotion process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-context-assembly-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE context assembly — first bounded evidence discovery adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-context-selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE Context Assembly — Bounded selection and omission challenge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-continuous-improvement-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Continuous-Improvement Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-evidence-orchestration-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Evidence Orchestration Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-evidence-publication-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Evidence Generation and Git Publication Process
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--proposed"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-evidence-record-standard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Evidence Record Standard
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--proposed"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-evidence-retrieval-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE deterministic evidence retrieval process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-fresh-role-readiness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE fresh-role implementation readiness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-generated-helper-runtime-validation-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 generated-helper runtime-validation process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-intent-to-outcome-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE intent-to-outcome process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-legacy-evidence-projection-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Legacy Evidence Projection Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-llm-semantic-adapter-sop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE LLM Semantic Adapter SOP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-llm-workflow-manager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE isolated workflow-manager role
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-objective-state-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE objective-state contract — bounded first enforcement slice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-operating-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Mandatory Operating Contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-persistent-llm-objective-context-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE persistent-LLM Architect-objective context process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-portable-stage-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Portable Stage Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-pr-context-continuity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE PR context continuity — additive, advisory-only engineering contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-recovery-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Self-Directing Recovery Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-request-execution-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Request Execution Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-request-planning-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE request-planning process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-semantic-bootstrap-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE semantic-understanding bootstrap process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-thin-slice-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE End-to-End Thin-Slice Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-workflow-primitives-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Workflow Primitives and Composition Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/kalaxy3-sage-workflow-support-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalaxy3 SAGE Workflow-Support Process
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/sage-functional-translation-isolation-v1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE Functional Translation Isolation — bounded first slice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/sage-github-projects-backlog-boundary-v1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE GitHub Projects backlog authority — candidate v1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standards/sage-persistent-agent-admission-v1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAGE persistent-agent authority boundary — candidate v1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#executive-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Executive summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#navigation-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigation contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#five-ws-and-how" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Five Ws and How
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Five Ws and How">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#five-w-completeness-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Five-W completeness gate
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-and-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope and boundaries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scope and boundaries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#in-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nonclaims" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nonclaims
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-accepted-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final accepted state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claims-and-evidence-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claims and evidence matrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problem-and-decision-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem and decision rationale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Problem and decision rationale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem-or-opportunity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem or opportunity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decision-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decision drivers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Alternatives considered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tradeoffs-and-consequences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tradeoffs and consequences
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture-or-change-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture or change description
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture or change description">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#before" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-of-truth-and-implementation-lineage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source of truth and implementation lineage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Source of truth and implementation lineage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#repository-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repository files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation commit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#versioned-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versioned dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#controller-portability-and-repository-authority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controller portability and repository authority
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration-excerpt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration excerpt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites-and-assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites and assumptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prerequisites and assumptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proven-prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proven prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assumptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assumptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation procedure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Implementation procedure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preparation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#expected-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Expected change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observed-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observed change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failed-or-superseded-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failed or superseded paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence items
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evidence items">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ev-001-operational-worker-and-shared-service-convergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EV-001 — Operational worker and shared-service convergence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ev-002-committed-repository-and-static-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EV-002 — Committed repository and static validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ev-003-model-tests-and-sustained-hardware-qualification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EV-003 — Model tests and sustained hardware qualification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ev-004-gpu-telemetry-and-dashboard-parity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EV-004 — GPU telemetry and dashboard parity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ev-005-cost-configuration-and-negative-numerical-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EV-005 — Cost configuration and negative numerical evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ev-006-failed-hip-dispatch-and-unverified-rebuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EV-006 — Failed HIP dispatch and unverified rebuild
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#verification-and-acceptance-criteria" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification and acceptance criteria
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Verification and acceptance criteria">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#functional-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functional verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#negative-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negative verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#idempotency-and-repeatability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Idempotency and repeatability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Idempotency and repeatability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#first-accepted-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First accepted run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steady-state-rerun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steady-state rerun
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpretation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-privacy-and-evidence-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security, privacy, and evidence handling
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Security, privacy, and evidence handling">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#security-controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security controls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sensitive-material-excluded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sensitive material excluded
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#redactions-and-omissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Redactions and omissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#residual-security-risk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Residual security risk
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reliability-recovery-rollback-and-rebuild" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reliability, recovery, rollback, and rebuild
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reliability, recovery, rollback, and rebuild">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#failure-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure modes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rebuild-procedure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rebuild procedure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-durability-and-backup-impact" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data durability and backup impact
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operational-considerations-and-observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational considerations and observability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operational considerations and observability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#health-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Health signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routine-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routine verification
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capacity-performance-cost-and-sustainability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity, performance, cost, and sustainability
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-limitations-evidence-gaps-and-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known limitations, evidence gaps, and risks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Troubleshooting">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#gpu-visible-but-inference-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GPU visible but inference fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pricing-values-installed-but-wrong-in-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pricing values installed but wrong in metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publication-branch-absent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publication branch absent
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#freshness-revalidation-and-supersession" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Freshness, revalidation, and supersession
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Freshness, revalidation, and supersession">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#revalidate-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revalidate when
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduled-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduled review
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supersession-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supersession rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-completion-checklist-and-reviewer-acceptance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final completion checklist and reviewer acceptance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Final completion checklist and reviewer acceptance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#governance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Governance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#safety-and-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Safety and operations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#review-acceptance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review acceptance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git-review-and-publication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git review and publication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendices-and-raw-artifacts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendices and raw artifacts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Appendices and raw artifacts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#artifact-inventory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Artifact inventory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#additional-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Additional notes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="kalaxy3-strix-halo-worker-admission-and-amd-inference-qualification">Kalaxy3 Strix Halo worker admission and AMD inference qualification<a class="headerlink" href="#kalaxy3-strix-halo-worker-admission-and-amd-inference-qualification" title="Permanent link">&para;</a></h1>
+<h2 id="executive-summary">Executive summary<a class="headerlink" href="#executive-summary" title="Permanent link">&para;</a></h2>
+<p>The GMKtec EVO-X2 worker amd64-03 joined the existing Kalaxy3 cluster and was released from qualification scheduling hold. Eight nodes and the shared DaemonSets converged. The official ROCm Ollama image ran Llama 3.1 70B Q4_K_M entirely on the GPU, with a 65,536-token context allocation, 59.70 GiB peak observed hardware memory use, 1,536 generated tokens over 305.62 generation seconds, 5.03 tokens/s and 62°C sampled maximum. Both cached model digests survived pod recreation. GPU telemetry and Grafana configuration were expanded without altering the existing NVIDIA Ollama workloads. The implementation is committed at 36b6444c04a3dd166333693ed755d9977e4a9aaa. This record is <strong>implemented</strong>, not accepted: the arithmetic, cost, visual, cold-rebuild, documentation and independent retrieval gaps remain.</p>
+<div class="toc">
+<ul>
+<li><a href="#kalaxy3-strix-halo-worker-admission-and-amd-inference-qualification">Kalaxy3 Strix Halo worker admission and AMD inference qualification</a><ul>
+<li><a href="#executive-summary">Executive summary</a></li>
+<li><a href="#record-metadata">Record metadata</a></li>
+<li><a href="#navigation-contract">Navigation contract</a></li>
+<li><a href="#five-ws-and-how">Five Ws and How</a><ul>
+<li><a href="#five-w-completeness-gate">Five-W completeness gate</a></li>
+</ul>
+</li>
+<li><a href="#scope-and-boundaries">Scope and boundaries</a><ul>
+<li><a href="#in-scope">In scope</a></li>
+<li><a href="#out-of-scope">Out of scope</a></li>
+<li><a href="#nonclaims">Nonclaims</a></li>
+</ul>
+</li>
+<li><a href="#final-accepted-state">Final accepted state</a></li>
+<li><a href="#claims-and-evidence-matrix">Claims and evidence matrix</a></li>
+<li><a href="#problem-and-decision-rationale">Problem and decision rationale</a><ul>
+<li><a href="#problem-or-opportunity">Problem or opportunity</a></li>
+<li><a href="#decision">Decision</a></li>
+<li><a href="#decision-drivers">Decision drivers</a></li>
+<li><a href="#alternatives-considered">Alternatives considered</a></li>
+<li><a href="#tradeoffs-and-consequences">Tradeoffs and consequences</a></li>
+</ul>
+</li>
+<li><a href="#architecture-or-change-description">Architecture or change description</a><ul>
+<li><a href="#before">Before</a></li>
+<li><a href="#after">After</a></li>
+</ul>
+</li>
+<li><a href="#source-of-truth-and-implementation-lineage">Source of truth and implementation lineage</a><ul>
+<li><a href="#repository-files">Repository files</a></li>
+<li><a href="#implementation-commit">Implementation commit</a></li>
+<li><a href="#versioned-dependencies">Versioned dependencies</a></li>
+<li><a href="#controller-portability-and-repository-authority">Controller portability and repository authority</a></li>
+<li><a href="#configuration-excerpt">Configuration excerpt</a></li>
+</ul>
+</li>
+<li><a href="#prerequisites-and-assumptions">Prerequisites and assumptions</a><ul>
+<li><a href="#proven-prerequisites">Proven prerequisites</a></li>
+<li><a href="#assumptions">Assumptions</a></li>
+</ul>
+</li>
+<li><a href="#implementation-procedure">Implementation procedure</a><ul>
+<li><a href="#preparation">Preparation</a></li>
+<li><a href="#execution">Execution</a></li>
+<li><a href="#expected-change">Expected change</a></li>
+<li><a href="#observed-change">Observed change</a></li>
+<li><a href="#failed-or-superseded-paths">Failed or superseded paths</a></li>
+</ul>
+</li>
+<li><a href="#evidence-items">Evidence items</a><ul>
+<li><a href="#ev-001-operational-worker-and-shared-service-convergence">EV-001 — Operational worker and shared-service convergence</a></li>
+<li><a href="#ev-002-committed-repository-and-static-validation">EV-002 — Committed repository and static validation</a></li>
+<li><a href="#ev-003-model-tests-and-sustained-hardware-qualification">EV-003 — Model tests and sustained hardware qualification</a></li>
+<li><a href="#ev-004-gpu-telemetry-and-dashboard-parity">EV-004 — GPU telemetry and dashboard parity</a></li>
+<li><a href="#ev-005-cost-configuration-and-negative-numerical-evidence">EV-005 — Cost configuration and negative numerical evidence</a></li>
+<li><a href="#ev-006-failed-hip-dispatch-and-unverified-rebuild">EV-006 — Failed HIP dispatch and unverified rebuild</a></li>
+</ul>
+</li>
+<li><a href="#verification-and-acceptance-criteria">Verification and acceptance criteria</a><ul>
+<li><a href="#functional-verification">Functional verification</a></li>
+<li><a href="#negative-verification">Negative verification</a></li>
+</ul>
+</li>
+<li><a href="#idempotency-and-repeatability">Idempotency and repeatability</a><ul>
+<li><a href="#first-accepted-run">First accepted run</a></li>
+<li><a href="#steady-state-rerun">Steady-state rerun</a></li>
+<li><a href="#interpretation">Interpretation</a></li>
+</ul>
+</li>
+<li><a href="#security-privacy-and-evidence-handling">Security, privacy, and evidence handling</a><ul>
+<li><a href="#security-controls">Security controls</a></li>
+<li><a href="#sensitive-material-excluded">Sensitive material excluded</a></li>
+<li><a href="#redactions-and-omissions">Redactions and omissions</a></li>
+<li><a href="#residual-security-risk">Residual security risk</a></li>
+</ul>
+</li>
+<li><a href="#reliability-recovery-rollback-and-rebuild">Reliability, recovery, rollback, and rebuild</a><ul>
+<li><a href="#failure-modes">Failure modes</a></li>
+<li><a href="#rollback">Rollback</a></li>
+<li><a href="#rebuild-procedure">Rebuild procedure</a></li>
+<li><a href="#data-durability-and-backup-impact">Data durability and backup impact</a></li>
+</ul>
+</li>
+<li><a href="#operational-considerations-and-observability">Operational considerations and observability</a><ul>
+<li><a href="#health-signals">Health signals</a></li>
+<li><a href="#routine-verification">Routine verification</a></li>
+<li><a href="#capacity-performance-cost-and-sustainability">Capacity, performance, cost, and sustainability</a></li>
+</ul>
+</li>
+<li><a href="#known-limitations-evidence-gaps-and-risks">Known limitations, evidence gaps, and risks</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a><ul>
+<li><a href="#gpu-visible-but-inference-fails">GPU visible but inference fails</a></li>
+<li><a href="#pricing-values-installed-but-wrong-in-metrics">Pricing values installed but wrong in metrics</a></li>
+<li><a href="#publication-branch-absent">Publication branch absent</a></li>
+</ul>
+</li>
+<li><a href="#freshness-revalidation-and-supersession">Freshness, revalidation, and supersession</a><ul>
+<li><a href="#revalidate-when">Revalidate when</a></li>
+<li><a href="#scheduled-review">Scheduled review</a></li>
+<li><a href="#supersession-rule">Supersession rule</a></li>
+</ul>
+</li>
+<li><a href="#final-completion-checklist-and-reviewer-acceptance">Final completion checklist and reviewer acceptance</a><ul>
+<li><a href="#governance">Governance</a></li>
+<li><a href="#evidence">Evidence</a></li>
+<li><a href="#safety-and-operations">Safety and operations</a></li>
+<li><a href="#review-acceptance">Review acceptance</a></li>
+</ul>
+</li>
+<li><a href="#git-review-and-publication">Git review and publication</a></li>
+<li><a href="#appendices-and-raw-artifacts">Appendices and raw artifacts</a><ul>
+<li><a href="#artifact-inventory">Artifact inventory</a></li>
+<li><a href="#additional-notes">Additional notes</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="record-metadata">Record metadata<a class="headerlink" href="#record-metadata" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Evidence ID</strong></td>
+<td>SAGE-K3-INFERENCE-20261203-001</td>
+</tr>
+<tr>
+<td><strong>Schema version</strong></td>
+<td>1.2</td>
+</tr>
+<tr>
+<td><strong>Project</strong></td>
+<td>Kalaxy3</td>
+</tr>
+<tr>
+<td><strong>Title</strong></td>
+<td>Kalaxy3 Strix Halo worker admission and AMD inference qualification</td>
+</tr>
+<tr>
+<td><strong>Navigation title</strong></td>
+<td>AMD Strix Halo worker and 70B inference</td>
+</tr>
+<tr>
+<td><strong>Navigation section</strong></td>
+<td>installation</td>
+</tr>
+<tr>
+<td><strong>Navigation order</strong></td>
+<td>300</td>
+</tr>
+<tr>
+<td><strong>Summary</strong></td>
+<td>Eight-node worker admission, three-GPU telemetry parity, and isolated 70B ROCm inference with 65,536-token context allocation. Arithmetic, cost reconciliation and cold rebuild remain open.</td>
+</tr>
+<tr>
+<td><strong>Primary subject</strong></td>
+<td>amd64-03 Strix Halo inference worker</td>
+</tr>
+<tr>
+<td><strong>Record type</strong></td>
+<td>installation</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>implemented</td>
+</tr>
+<tr>
+<td><strong>Classification</strong></td>
+<td>internal</td>
+</tr>
+<tr>
+<td><strong>Work session</strong></td>
+<td>amd64-03-strix-halo-admission-20261203</td>
+</tr>
+<tr>
+<td><strong>Started</strong></td>
+<td>not-captured</td>
+</tr>
+<tr>
+<td><strong>Completed</strong></td>
+<td>2026-12-03T20:09:00-06:00</td>
+</tr>
+<tr>
+<td><strong>Evidence collected</strong></td>
+<td>2026-12-03T20:09:00-06:00</td>
+</tr>
+<tr>
+<td><strong>Record created</strong></td>
+<td>2026-12-03T20:16:15-06:00</td>
+</tr>
+<tr>
+<td><strong>Record updated</strong></td>
+<td>2026-12-03T20:18:33-06:00</td>
+</tr>
+<tr>
+<td><strong>Local timezone</strong></td>
+<td>America/Chicago</td>
+</tr>
+<tr>
+<td><strong>System timestamp timezone(s)</strong></td>
+<td>UTC; America/Chicago</td>
+</tr>
+<tr>
+<td><strong>Valid as of</strong></td>
+<td>2026-12-03</td>
+</tr>
+<tr>
+<td><strong>Review due</strong></td>
+<td>event-based</td>
+</tr>
+<tr>
+<td><strong>Target record path</strong></td>
+<td>markdown/installation/amd64-03-strix-halo-worker-admission.md</td>
+</tr>
+<tr>
+<td><strong>Artifact root</strong></td>
+<td>markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001</td>
+</tr>
+<tr>
+<td><strong>Repository</strong></td>
+<td>donb4iu/Kalaxy3</td>
+</tr>
+<tr>
+<td><strong>Branch</strong></td>
+<td>feature/amd64-03-strix-halo-admission</td>
+</tr>
+<tr>
+<td><strong>Implementation commit</strong></td>
+<td>36b6444c04a3dd166333693ed755d9977e4a9aaa</td>
+</tr>
+<tr>
+<td><strong>Environment</strong></td>
+<td>homelab</td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td>Kalaxy3</td>
+</tr>
+<tr>
+<td><strong>Cluster</strong></td>
+<td>Kalaxy3</td>
+</tr>
+<tr>
+<td><strong>Execution host</strong></td>
+<td>Mac mini and amd64-03 (remote execution)</td>
+</tr>
+<tr>
+<td><strong>Controller host</strong></td>
+<td>Mac mini</td>
+</tr>
+<tr>
+<td><strong>Nodes</strong></td>
+<td>amd64-01; amd64-02; amd64-03; arm64-01; arm64-02; arm64-03; arm64-04; arm64-05</td>
+</tr>
+<tr>
+<td><strong>Node addresses</strong></td>
+<td>amd64-01=192.168.2.61; amd64-02=192.168.2.62; amd64-03=192.168.2.63</td>
+</tr>
+<tr>
+<td><strong>Namespaces</strong></td>
+<td>kube-system; ollama-amd; ollama; observability; kubecost; metallb-system</td>
+</tr>
+<tr>
+<td><strong>Endpoints</strong></td>
+<td>AMD Ollama=http://ollama-amd.ollama-amd.svc:11434; existing NVIDIA Ollama=http://192.168.2.27:11434; Grafana=http://192.168.2.25; Kubecost=http://192.168.2.26:9090</td>
+</tr>
+<tr>
+<td><strong>Components and versions</strong></td>
+<td>K3s=v1.36.2+k3s1; Ubuntu Server=24.04.4; Linux=7.0.0-44-generic; ROCm qualification=7.2.1; Ollama=0.34.0-rocm; AMD device plugin source tag=1.31.0.12; Kubecost chart=3.2.1; FinOps agent=v1.0.20; uv=0.11.32; Python=3.12.4; ansible-core=2.18.7; ansible.posix=1.6.2; community.general=10.3.0; kubernetes.core=5.1.0; kubernetes Python=36.0.3; jsonpatch=1.33</td>
+</tr>
+<tr>
+<td><strong>Owner</strong></td>
+<td>Kalaxy3 architecture</td>
+</tr>
+<tr>
+<td><strong>Author</strong></td>
+<td>ChatGPT evidence synthesis</td>
+</tr>
+<tr>
+<td><strong>Operator</strong></td>
+<td>Kalaxy3 operator (dbuddenbaum)</td>
+</tr>
+<tr>
+<td><strong>Reviewer</strong></td>
+<td>pending</td>
+</tr>
+<tr>
+<td><strong>Confidence</strong></td>
+<td>high</td>
+</tr>
+</tbody>
+</table>
+<h2 id="navigation-contract">Navigation contract<a class="headerlink" href="#navigation-contract" title="Permanent link">&para;</a></h2>
+<p>The front matter provides the formal title, plain-language navigation title, installation section, deterministic order, summary and primary subject. Generated catalogs and navigation remain publisher-owned. Historical evidence is preserved; this record does not rewrite the legacy registry.</p>
+<h2 id="five-ws-and-how">Five Ws and How<a class="headerlink" href="#five-ws-and-how" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Who</strong></td>
+<td>author: ChatGPT evidence synthesis; operator: Kalaxy3 operator (dbuddenbaum); owner: Kalaxy3 architecture; reviewer: pending; affected users: Kalaxy3 operators and SAGE inference consumers.</td>
+</tr>
+<tr>
+<td><strong>What</strong></td>
+<td>Admit amd64-03; qualify native GPU scheduling, inference, persistence and shared services; reconcile observed NVIDIA memory and monitoring.</td>
+</tr>
+<tr>
+<td><strong>When</strong></td>
+<td>work_completed_at: 2026-12-03T20:09:00-06:00; evidence_collected_at: 2026-12-03T20:09:00-06:00; local_timezone: America/Chicago; system_timestamp_timezones: UTC; America/Chicago; valid_as_of: 2026-12-03; review_due: event-based; runtime logs use UTC; capture and commit minute is local Chicago time (seconds not observed, normalized to 00).</td>
+</tr>
+<tr>
+<td><strong>Where</strong></td>
+<td>environment: homelab; cluster: Kalaxy3; execution_host: Mac mini and amd64-03 (remote execution); controller_host: Mac mini; nodes: amd64-01; amd64-02; amd64-03; arm64-01; arm64-02; arm64-03; arm64-04; arm64-05; node_addresses: amd64-01=192.168.2.61; amd64-02=192.168.2.62; amd64-03=192.168.2.63; namespaces: kube-system; ollama-amd; ollama; observability; kubecost; metallb-system; endpoints: AMD Ollama=http://ollama-amd.ollama-amd.svc:11434; existing NVIDIA Ollama=http://192.168.2.27:11434; Grafana=http://192.168.2.25; Kubecost=http://192.168.2.26:9090; record_path: markdown/installation/amd64-03-strix-halo-worker-admission.md.</td>
+</tr>
+<tr>
+<td><strong>Why</strong></td>
+<td>Increase per-device memory beyond 24 GiB while preserving existing workloads, using bounded additive deployment and evidence-based qualification.</td>
+</tr>
+<tr>
+<td><strong>How</strong></td>
+<td>Repository-owned Ansible stages, pinned OCI images, Kubernetes device resource, local PVC, Prometheus metrics, live and static checks, explicit release and canonical evidence capture. Cold reconstruction remains unverified.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="five-w-completeness-gate">Five-W completeness gate<a class="headerlink" href="#five-w-completeness-gate" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[x] Who is identified; reviewer pending.</li>
+<li>[x] What is bounded.</li>
+<li>[x] When is anchored to captured local and UTC observations.</li>
+<li>[x] Where matches the metadata.</li>
+<li>[x] Why identifies tradeoffs.</li>
+<li>[ ] How: clean-controller reconstruction remains unverified.</li>
+</ul>
+<h2 id="scope-and-boundaries">Scope and boundaries<a class="headerlink" href="#scope-and-boundaries" title="Permanent link">&para;</a></h2>
+<h3 id="in-scope">In scope<a class="headerlink" href="#in-scope" title="Permanent link">&para;</a></h3>
+<ul>
+<li>New worker hardware, SSH, HWE kernel, dedicated K3s data mount, K3s agent, AMD resource and isolated Ollama.</li>
+<li>Existing cluster inventory and monitoring parity; measured inference, local cache persistence and shared service coverage.</li>
+<li>Kubecost input reconciliation and evidence of the downstream pricing defect.</li>
+</ul>
+<h3 id="out-of-scope">Out of scope<a class="headerlink" href="#out-of-scope" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Existing NVIDIA workload replacement, Longhorn/MinIO enrollment, LAN exposure of AMD Ollama, model routing changes, new accounting methodology.</li>
+</ul>
+<h3 id="nonclaims">Nonclaims<a class="headerlink" href="#nonclaims" title="Permanent link">&para;</a></h3>
+<ul>
+<li>No pooled GPU memory, full 96 GiB allocation test, populated 65,536-token prompt, general model accuracy, thermal equilibrium, cold rebuild, final cost calibration, promotion or independent SAGE retrieval is claimed.</li>
+</ul>
+<h2 id="final-accepted-state">Final accepted state<a class="headerlink" href="#final-accepted-state" title="Permanent link">&para;</a></h2>
+<p>The following are observed operational results, not formal reviewer acceptance.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Worker</td>
+<td>amd64-03, 192.168.2.63, Ready; qualification taint removed</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Ryzen AI Max+ 395, Radeon 8060S gfx1151, 128 GiB physical memory with 96 GiB GPU reservation; approximately 31 GiB OS-visible</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>32 logical CPUs on AMD; 76 across the eight nodes</td>
+</tr>
+<tr>
+<td>GPU capacity</td>
+<td>amd64-01 24 GiB; amd64-02 12 GiB; amd64-03 96 GiB; 132 GiB aggregate across distinct devices</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>dedicated 1536 GiB ext4 logical volume mounted at /var/lib/rancher/k3s; 1 TiB local-path model PVC, not a quota guarantee</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>AMD Ollama 0.34.0, native ROCm gfx1151, ClusterIP only; existing NVIDIA controllers/services unchanged during deployment</td>
+</tr>
+<tr>
+<td>Sustained workload</td>
+<td>70B Q4_K_M, 65,536 context allocated, 100% GPU, 59.70 GiB peak sampled usage, 62°C peak, 5.03 tok/s</td>
+</tr>
+<tr>
+<td>Shared services</td>
+<td>8/8 MetalLB speakers, FRR, network-costs, node exporter; eight Ready nodes</td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td>three devices, six sensor metrics plus freshness timestamp; 32 dashboard panels; visual acceptance pending</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>$3,499.99 purchase; blended inventory and configuration updated; effective rates inconsistent</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>implementation committed; evidence package candidate, no remote promotion proven</td>
+</tr>
+</tbody>
+</table>
+<h2 id="claims-and-evidence-matrix">Claims and evidence matrix<a class="headerlink" href="#claims-and-evidence-matrix" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Claim ID</th>
+<th>Claim</th>
+<th>Criticality</th>
+<th>Evidence IDs</th>
+<th>Result</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLM-001</code></td>
+<td>Eight nodes Ready and qualification scheduling hold removed</td>
+<td>critical</td>
+<td>EV-001; EV-002</td>
+<td>supported</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>CLM-002</code></td>
+<td>Native ROCm GPU inference and hardware residency on amd64-03</td>
+<td>critical</td>
+<td>EV-001; EV-002; EV-003</td>
+<td>supported</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>CLM-003</code></td>
+<td>Two cached model digests persisted across pod recreation</td>
+<td>high</td>
+<td>EV-001; EV-003</td>
+<td>supported</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>CLM-004</code></td>
+<td>70B inference used 59.70 GiB peak with 65,536 context allocated</td>
+<td>high</td>
+<td>EV-003</td>
+<td>supported</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>CLM-005</code></td>
+<td>GPU telemetry covers 24, 12 and 96 GiB devices and dashboard config matches</td>
+<td>high</td>
+<td>EV-001; EV-004</td>
+<td>supported</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>CLM-006</code></td>
+<td>Both arithmetic checks met expected result</td>
+<td>normal</td>
+<td>EV-003</td>
+<td>contradicted</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>CLM-007</code></td>
+<td>Effective cost rates match calibrated input</td>
+<td>high</td>
+<td>EV-005</td>
+<td>contradicted</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>CLM-008</code></td>
+<td>Implementation exists in committed clean feature branch</td>
+<td>critical</td>
+<td>EV-002</td>
+<td>supported</td>
+<td>high</td>
+</tr>
+<tr>
+<td><code>CLM-009</code></td>
+<td>A full cold rebuild is repeatable</td>
+<td>high</td>
+<td>EV-002; EV-006</td>
+<td>unverified</td>
+<td>medium</td>
+</tr>
+</tbody>
+</table>
+<h2 id="problem-and-decision-rationale">Problem and decision rationale<a class="headerlink" href="#problem-and-decision-rationale" title="Permanent link">&para;</a></h2>
+<h3 id="problem-or-opportunity">Problem or opportunity<a class="headerlink" href="#problem-or-opportunity" title="Permanent link">&para;</a></h3>
+<p>The existing NVIDIA workers provide 24 and 12 GiB on separate devices. Larger quantized models and long context allocations cannot fit entirely on either single GPU.</p>
+<h3 id="decision">Decision<a class="headerlink" href="#decision" title="Permanent link">&para;</a></h3>
+<p>Add the purchased EVO-X2 as an isolated worker with a reserved 96 GiB UMA GPU aperture, local model cache and a native AMD resource plugin. Retain the existing NVIDIA workloads and blended accounting policy.</p>
+<h3 id="decision-drivers">Decision drivers<a class="headerlink" href="#decision-drivers" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Per-device capacity, correctness evidence, operational isolation, repository-owned controls, monitoring parity and measured thermals.</li>
+</ul>
+<h3 id="alternatives-considered">Alternatives considered<a class="headerlink" href="#alternatives-considered" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Advantages</th>
+<th>Disadvantages or risks</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Existing NVIDIA only</td>
+<td>Mature existing runtime</td>
+<td>24 GiB maximum single GPU</td>
+<td>Rejected for larger-model goal</td>
+</tr>
+<tr>
+<td>CPU/partial offload</td>
+<td>Avoid new GPU dependence</td>
+<td>No full-GPU 70B capacity proof</td>
+<td>Deferred</td>
+</tr>
+<tr>
+<td>Native AMD ROCm and device plugin</td>
+<td>96 GiB accessible reservation, Kubernetes scheduling</td>
+<td>Runtime compatibility and UMA tradeoffs</td>
+<td>Accepted operationally</td>
+</tr>
+<tr>
+<td>Shared replicated model storage</td>
+<td>Redundancy</td>
+<td>Additional storage traffic and design scope</td>
+<td>Deferred; local models are replaceable</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tradeoffs-and-consequences">Tradeoffs and consequences<a class="headerlink" href="#tradeoffs-and-consequences" title="Permanent link">&para;</a></h3>
+<p>Capacity increased, but 96 GiB is unavailable as ordinary OS RAM. Local-path models are not replicated. The AMD runtime is additive, not a replacement; speed depends on model architecture, context and workload.</p>
+<h2 id="architecture-or-change-description">Architecture or change description<a class="headerlink" href="#architecture-or-change-description" title="Permanent link">&para;</a></h2>
+<h3 id="before">Before<a class="headerlink" href="#before" title="Permanent link">&para;</a></h3>
+<p>Seven nodes: three ARM control-plane/etcd, two ARM agents and two Intel workers. Two separate NVIDIA resources, existing monitoring and cost services.</p>
+<h3 id="after">After<a class="headerlink" href="#after" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code>Mac mini -&gt; Ansible -&gt; K3s API (existing HA control plane)
+                         |-- amd64-01 RTX 3090 24 GiB (existing)
+                         |-- amd64-02 RTX 3060 12 GiB (existing)
+                         |-- amd64-03 Radeon 8060S 96 GiB
+                             |-- amd.com/gpu: 1
+                             |-- /var/lib/rancher/k3s (dedicated LV)
+                             |-- ollama-amd (ClusterIP:11434, local PVC)
+                         +-- existing Prometheus / Grafana / Kubecost
+</code></pre></div>
+Cluster logical CPU count is 76. Memory visible to Kubernetes and dedicated GPU reservation are different resources; they must not be double counted. Existing HA control plane and LAN service assignments were retained. The AMD endpoint is intentionally not LAN-published.</p>
+<h2 id="source-of-truth-and-implementation-lineage">Source of truth and implementation lineage<a class="headerlink" href="#source-of-truth-and-implementation-lineage" title="Permanent link">&para;</a></h2>
+<h3 id="repository-files">Repository files<a class="headerlink" href="#repository-files" title="Permanent link">&para;</a></h3>
+<p>28 implementation paths under <code>infrastructure/k3s-homelab/</code> (commit terminal report: 1,716 insertions, 33 deletions):
+<div class="highlight"><pre><span></span><code>amd-platforms.json
+inventory/group_vars/all/kubecost-calibration.yml
+inventory/host_vars/amd64-01.yml
+inventory/host_vars/amd64-02.yml
+inventory/host_vars/amd64-03.yml
+inventory/hosts.yml
+inventory/ssh_known_hosts
+manifests/amd-device-plugin.yml.j2
+manifests/ollama-amd.yml.j2
+ollama-amd-platforms.json
+playbooks/amd-gpu.yml
+playbooks/amd-hardware-enablement.yml
+playbooks/amd-local-storage.yml
+playbooks/amd-worker-release.yml
+playbooks/files/gpu-telemetry.py
+playbooks/files/gpu-telemetry.service
+playbooks/files/gpu-telemetry.timer
+playbooks/files/grafana-operations-alerts-prometheusrule.yml
+playbooks/files/grafana-operations-dashboard-configmap.yml
+playbooks/files/grafana-operations-dashboard-contract.json
+playbooks/gpu-telemetry.yml
+playbooks/k3s-worker-admission.yml
+playbooks/ollama-amd.yml
+playbooks/prerequisites.yml
+playbooks/tasks/observability.yml
+requirements.txt
+scripts/validate-grafana-operations-alerts.py
+scripts/validate-grafana-operations-dashboard.py
+</code></pre></div></p>
+<h3 id="implementation-commit">Implementation commit<a class="headerlink" href="#implementation-commit" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code>36b6444c04a3dd166333693ed755d9977e4a9aaa
+feat(k3s): admit qualified Strix Halo inference worker
+</code></pre></div>
+Capture HEAD: <code>36b6444c04a3dd166333693ed755d9977e4a9aaa</code>. Base: <code>dd6e3b72f59621e5194c0a3184e89d563ff5ecf5</code>. Git status clean at capture. The evidence-only package intentionally references the already committed implementation.</p>
+<h3 id="versioned-dependencies">Versioned dependencies<a class="headerlink" href="#versioned-dependencies" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component/tool</th>
+<th>Version</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K3s</td>
+<td>v1.36.2+k3s1</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>Ubuntu Server</td>
+<td>24.04.4</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>7.0.0-44-generic</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>ROCm qualification</td>
+<td>7.2.1</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>0.34.0-rocm</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>AMD device plugin source tag</td>
+<td>1.31.0.12</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>Kubecost chart</td>
+<td>3.2.1</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>FinOps agent</td>
+<td>v1.0.20</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>uv</td>
+<td>0.11.32</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.12.4</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>ansible-core</td>
+<td>2.18.7</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>ansible.posix</td>
+<td>1.6.2</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>community.general</td>
+<td>10.3.0</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>kubernetes.core</td>
+<td>5.1.0</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>kubernetes Python</td>
+<td>36.0.3</td>
+<td>session observations and locks</td>
+</tr>
+<tr>
+<td>jsonpatch</td>
+<td>1.33</td>
+<td>session observations and locks</td>
+</tr>
+</tbody>
+</table>
+<h3 id="controller-portability-and-repository-authority">Controller portability and repository authority<a class="headerlink" href="#controller-portability-and-repository-authority" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repository dependencies</td>
+<td>requirements.txt; controller preflight and image locks</td>
+</tr>
+<tr>
+<td>Controller bootstrap</td>
+<td>existing repository controller toolchain</td>
+</tr>
+<tr>
+<td>Controller preflight</td>
+<td>make controller-core-preflight passed; eight SSH trusts</td>
+</tr>
+<tr>
+<td>Controller host</td>
+<td>Mac mini</td>
+</tr>
+<tr>
+<td>Execution host</td>
+<td>Mac mini and amd64-03 (remote execution)</td>
+</tr>
+<tr>
+<td>Machine-local state</td>
+<td>credential material and kubeconfig remain local; original logs retained locally; no claim of fully reconstructed controller</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>[ ] Clean-controller rebuild verified.</li>
+<li>[x] Deployment configuration committed for the new worker.</li>
+<li>[ ] All manual changes reconciled end-to-end: Helm live/config convergence and BIOS provisioning still require verification.</li>
+<li>[x] Captured tool versions recorded.</li>
+</ul>
+<h3 id="configuration-excerpt">Configuration excerpt<a class="headerlink" href="#configuration-excerpt" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code><span class="nt">node</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">amd64-03</span>
+<span class="nt">resource</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">amd.com/gpu</span>
+<span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ollama-amd</span>
+<span class="nt">storageClass</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">local-path</span>
+<span class="nt">storageRequest</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1Ti</span>
+<span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11434</span>
+<span class="nt">serviceType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClusterIP</span>
+</code></pre></div>
+The pinned image digests and exact model digests appear in <code>runtime-evidence.json</code>. Source tag and runtime-reported device-plugin build identifier differ; verify provenance before treating those versions as equivalent.</p>
+<h2 id="prerequisites-and-assumptions">Prerequisites and assumptions<a class="headerlink" href="#prerequisites-and-assumptions" title="Permanent link">&para;</a></h2>
+<h3 id="proven-prerequisites">Proven prerequisites<a class="headerlink" href="#proven-prerequisites" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Controller preflight, strict SSH known-host configuration, eight-node K3s inventory, dedicated data filesystem and native GPU device availability (EV-001, EV-002, EV-004).</li>
+<li>Device allocation, pinned ROCm image and local model cache proven by runtime tests (EV-003).</li>
+</ul>
+<h3 id="assumptions">Assumptions<a class="headerlink" href="#assumptions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Assumption ID</th>
+<th>Assumption</th>
+<th>Risk if false</th>
+<th>Validation plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ASM-001</td>
+<td>65 W average whole-system power, 60-month useful life, $1,750 residual</td>
+<td>Cost estimate inaccurate</td>
+<td>Measure wall power and review depreciation</td>
+</tr>
+<tr>
+<td>ASM-002</td>
+<td>Local-path capacity is sufficient for intended cache</td>
+<td>Disk pressure; PVC size not enforced quota</td>
+<td>Verify mount free space and cache growth</td>
+</tr>
+<tr>
+<td>ASM-003</td>
+<td>Firmware and BIOS state reproducible on replacement</td>
+<td>GPU reservation or binding differs</td>
+<td>Capture physical console settings and clean rebuild</td>
+</tr>
+<tr>
+<td>ASM-004</td>
+<td>Short arithmetic errors are not attributable yet</td>
+<td>Backend correctness issue could affect workloads</td>
+<td>Same model/digest and prompt on CPU and compatible GPU, compare outputs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="implementation-procedure">Implementation procedure<a class="headerlink" href="#implementation-procedure" title="Permanent link">&para;</a></h2>
+<h3 id="preparation">Preparation<a class="headerlink" href="#preparation" title="Permanent link">&para;</a></h3>
+<p>Use repository-managed controller environment and inventory. Confirm target host, SSH fingerprint, BIOS UMA reservation, root and data disk layout before modifying only amd64-03. Preserve the established control plane.</p>
+<h3 id="execution">Execution<a class="headerlink" href="#execution" title="Permanent link">&para;</a></h3>
+<p>Historical stage order (not a blind rerun script):
+<div class="highlight"><pre><span></span><code>access-baseline.yml -&gt; amd-hardware-enablement.yml -&gt; prerequisites.yml
+-&gt; amd-local-storage.yml -&gt; k3s-worker-admission.yml
+-&gt; native HIP qualification -&gt; amd-gpu.yml -&gt; Kubernetes HIP job
+-&gt; gpu-telemetry.yml -&gt; Grafana and alert contract updates
+-&gt; kubecost-calibration-only.yml -&gt; locked Helm values application
+-&gt; ollama-amd.yml -&gt; model and persistence tests -&gt; amd-worker-release.yml
+</code></pre></div>
+Host-changing playbooks were limited to amd64-03 when applicable; monitoring parity deliberately covered all GPU nodes. The release requires explicit evidence authorization; do not invoke it merely because a node is Ready.</p>
+<h3 id="expected-change">Expected change<a class="headerlink" href="#expected-change" title="Permanent link">&para;</a></h3>
+<p>New worker and GPU scheduled only after staged qualification; old endpoints preserved; shared services converge after release.</p>
+<h3 id="observed-change">Observed change<a class="headerlink" href="#observed-change" title="Permanent link">&para;</a></h3>
+<p>Eight Ready nodes; four shared DaemonSets 8/8; native ROCm model inference, persistence and GPU telemetry verified (EV-001, EV-003, EV-004).</p>
+<h3 id="failed-or-superseded-paths">Failed or superseded paths<a class="headerlink" href="#failed-or-superseded-paths" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Initial kernel 6.8 GPU initialization failed; HWE 7.0.0-44 enabled devices. ROCm 7.1.1 HIP dispatch segfaulted (rc 139), then initial 7.2.1 scalar output was incorrect. Reboot plus changed vector test passed; simultaneous changes prohibit a root-cause claim.</li>
+<li>Earlier inventory anchor and readiness probes failed closed; corrections scoped to new node. Local Ansible adapter initially lacked Python Kubernetes dependency; pinned dependencies installed and preflight passed.</li>
+<li>Fixed-size fluent-bit coverage rule and validator required reconciliation. Corrected node count and dashboard query deduplication, with live result checks.</li>
+<li>Kubecost shell interpolation failed after successful rendering; resumed application succeeded, numerical pricing remains wrong. Two arithmetic checks failed; retained as negative evidence, not treated as backend failure or silently waived.</li>
+<li>Capture ZIP location caused handoff friction; retry without required request failed. Commit helper initially invoked nonexistent root cluster-guardrails target; resumed with known preflight/syntax/dashboard/alert checks. Final implementation commit and capture succeeded. Broader discovered guardrails remain unproven.</li>
+</ul>
+<h2 id="evidence-items">Evidence items<a class="headerlink" href="#evidence-items" title="Permanent link">&para;</a></h2>
+<h3 id="ev-001-operational-worker-and-shared-service-convergence"><code>EV-001</code> — Operational worker and shared-service convergence<a class="headerlink" href="#ev-001-operational-worker-and-shared-service-convergence" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classification</td>
+<td><code>generated-artifact</code></td>
+</tr>
+<tr>
+<td>Supports or contradicts</td>
+<td>CLM-001; CLM-002; CLM-005</td>
+</tr>
+<tr>
+<td>Collected by</td>
+<td>Kalaxy3 operator and repository qualification commands</td>
+</tr>
+<tr>
+<td>Collected at</td>
+<td>2026-12-03T20:09:00-06:00 (capture boundary; original runtime timestamps retained where supplied)</td>
+</tr>
+<tr>
+<td>Execution source</td>
+<td>Mac mini / Kubernetes / amd64-03</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>K3s and AMD worker</td>
+</tr>
+<tr>
+<td>Tool and version</td>
+<td>K3s v1.36.2+k3s1; Ollama 0.34.0; see metadata for controller versions</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td>eight Ready nodes, four shared DaemonSets 8/8, taint removed</td>
+</tr>
+<tr>
+<td>Actual result</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>high for recorded observations, medium for unverified interpretation</td>
+</tr>
+<tr>
+<td>Sensitive data</td>
+<td>internal topology and local account labels; no credential values intended</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>candidate.live in runtime-evidence.json under markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Command, query, source, or observation</strong></p>
+<p>Captured session output and artifact named above; original source hashes retained in runtime evidence.</p>
+<p><strong>Observed result</strong></p>
+<p>Eight nodes Ready, all four DaemonSets ready=8, qualification_taint_removed=true, dashboard_config_matches=true.</p>
+<p><strong>Interpretation</strong></p>
+<p>Point-in-time state, not cold rebuild or continuous availability.</p>
+<h3 id="ev-002-committed-repository-and-static-validation"><code>EV-002</code> — Committed repository and static validation<a class="headerlink" href="#ev-002-committed-repository-and-static-validation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classification</td>
+<td><code>repository-evidence</code></td>
+</tr>
+<tr>
+<td>Supports or contradicts</td>
+<td>CLM-001; CLM-002; CLM-008; CLM-009</td>
+</tr>
+<tr>
+<td>Collected by</td>
+<td>Kalaxy3 operator and repository qualification commands</td>
+</tr>
+<tr>
+<td>Collected at</td>
+<td>2026-12-03T20:09:00-06:00 (capture boundary; original runtime timestamps retained where supplied)</td>
+</tr>
+<tr>
+<td>Execution source</td>
+<td>Mac mini / Kubernetes / amd64-03</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Mac mini checkout</td>
+</tr>
+<tr>
+<td>Tool and version</td>
+<td>K3s v1.36.2+k3s1; Ollama 0.34.0; see metadata for controller versions</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td>committed implementation and clean capture</td>
+</tr>
+<tr>
+<td>Actual result</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>high for recorded observations, medium for unverified interpretation</td>
+</tr>
+<tr>
+<td>Sensitive data</td>
+<td>internal topology and local account labels; no credential values intended</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>repository-evidence.md; supplemental-terminal-excerpts.md; implementation commit under markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Command, query, source, or observation</strong></p>
+<p>Captured session output and artifact named above; original source hashes retained in runtime evidence.</p>
+<p><strong>Observed result</strong></p>
+<p>HEAD 36b6444c04a3dd166333693ed755d9977e4a9aaa; clean capture; core preflight and nine syntax checks plus dashboard and alerts passed.</p>
+<p><strong>Interpretation</strong></p>
+<p>Repository lineage exists; complete CI and clean rebuild not established.</p>
+<h3 id="ev-003-model-tests-and-sustained-hardware-qualification"><code>EV-003</code> — Model tests and sustained hardware qualification<a class="headerlink" href="#ev-003-model-tests-and-sustained-hardware-qualification" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classification</td>
+<td><code>generated-artifact</code></td>
+</tr>
+<tr>
+<td>Supports or contradicts</td>
+<td>CLM-002; CLM-003; CLM-004; CLM-006</td>
+</tr>
+<tr>
+<td>Collected by</td>
+<td>Kalaxy3 operator and repository qualification commands</td>
+</tr>
+<tr>
+<td>Collected at</td>
+<td>2026-12-03T20:09:00-06:00 (capture boundary; original runtime timestamps retained where supplied)</td>
+</tr>
+<tr>
+<td>Execution source</td>
+<td>Mac mini / Kubernetes / amd64-03</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>ollama-amd and amd64-03</td>
+</tr>
+<tr>
+<td>Tool and version</td>
+<td>K3s v1.36.2+k3s1; Ollama 0.34.0; see metadata for controller versions</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td>literal and lookup correct, full GPU residency and persistence; arithmetic expected 396/2</td>
+</tr>
+<tr>
+<td>Actual result</td>
+<td>partial</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>high for recorded observations, medium for unverified interpretation</td>
+</tr>
+<tr>
+<td>Sensitive data</td>
+<td>internal topology and local account labels; no credential values intended</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>runtime-evidence.json; supplemental-terminal-excerpts.md under markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Command, query, source, or observation</strong></p>
+<p>Captured session output and artifact named above; original source hashes retained in runtime evidence.</p>
+<p><strong>Observed result</strong></p>
+<p>Qwen 49/49 layers offloaded, both literal/lookup passed. Arithmetic actual totals 416 and 17, expected 396; both remainder 2. 70B 100% GPU at 65,536 allocated context; 1,536 tokens, 305.62 generation seconds, 346.27 wall seconds, 59.70 GiB peak, 62°C, 98.142 W sampled peak. Persistence passed.</p>
+<p><strong>Interpretation</strong></p>
+<p>Capacity and bounded stability supported; arithmetic and populated context not qualified.</p>
+<h3 id="ev-004-gpu-telemetry-and-dashboard-parity"><code>EV-004</code> — GPU telemetry and dashboard parity<a class="headerlink" href="#ev-004-gpu-telemetry-and-dashboard-parity" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classification</td>
+<td><code>direct-observation</code></td>
+</tr>
+<tr>
+<td>Supports or contradicts</td>
+<td>CLM-005</td>
+</tr>
+<tr>
+<td>Collected by</td>
+<td>Kalaxy3 operator and repository qualification commands</td>
+</tr>
+<tr>
+<td>Collected at</td>
+<td>2026-12-03T20:09:00-06:00 (capture boundary; original runtime timestamps retained where supplied)</td>
+</tr>
+<tr>
+<td>Execution source</td>
+<td>Mac mini / Kubernetes / amd64-03</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Prometheus and Grafana ConfigMap</td>
+</tr>
+<tr>
+<td>Tool and version</td>
+<td>K3s v1.36.2+k3s1; Ollama 0.34.0; see metadata for controller versions</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td>six GPU sensor series on three devices, eight textfile collectors and 32 dashboard queries</td>
+</tr>
+<tr>
+<td>Actual result</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>high for recorded observations, medium for unverified interpretation</td>
+</tr>
+<tr>
+<td>Sensitive data</td>
+<td>internal topology and local account labels; no credential values intended</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>supplemental-terminal-excerpts.md; runtime-evidence.json under markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Command, query, source, or observation</strong></p>
+<p>Captured session output and artifact named above; original source hashes retained in runtime evidence.</p>
+<p><strong>Observed result</strong></p>
+<p>GPU capacities 24/12/96 GiB; dashboard contract and live ConfigMap match; eight healthy collectors.</p>
+<p><strong>Interpretation</strong></p>
+<p>GPU memory not pooled; visual rendering and power scope are separate.</p>
+<h3 id="ev-005-cost-configuration-and-negative-numerical-evidence"><code>EV-005</code> — Cost configuration and negative numerical evidence<a class="headerlink" href="#ev-005-cost-configuration-and-negative-numerical-evidence" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classification</td>
+<td><code>negative-evidence</code></td>
+</tr>
+<tr>
+<td>Supports or contradicts</td>
+<td>CLM-007</td>
+</tr>
+<tr>
+<td>Collected by</td>
+<td>Kalaxy3 operator and repository qualification commands</td>
+</tr>
+<tr>
+<td>Collected at</td>
+<td>2026-12-03T20:09:00-06:00 (capture boundary; original runtime timestamps retained where supplied)</td>
+</tr>
+<tr>
+<td>Execution source</td>
+<td>Mac mini / Kubernetes / amd64-03</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>Kubecost FinOps agent</td>
+</tr>
+<tr>
+<td>Tool and version</td>
+<td>K3s v1.36.2+k3s1; Ollama 0.34.0; see metadata for controller versions</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td>expected CPU 0.00115492249 USD/core-hour and RAM 0.00022165179 USD/GiB-hour</td>
+</tr>
+<tr>
+<td>Actual result</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>high for recorded observations, medium for unverified interpretation</td>
+</tr>
+<tr>
+<td>Sensitive data</td>
+<td>internal topology and local account labels; no credential values intended</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>runtime-evidence.json; terminal-evidence.txt under markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Command, query, source, or observation</strong></p>
+<p>Captured session output and artifact named above; original source hashes retained in runtime evidence.</p>
+<p><strong>Observed result</strong></p>
+<p>Configured monthly CPU 0.84309342, RAM 0.16180581, GPU 0, storage 0.00076190; customPricesEnabled true. AMD live CPU 0.031611, RAM 0.004237, total 1.142818622 USD/h.</p>
+<p><strong>Interpretation</strong></p>
+<p>Effective pricing or precedence defect, cause unresolved. No claim of calibrated costs.</p>
+<h3 id="ev-006-failed-hip-dispatch-and-unverified-rebuild"><code>EV-006</code> — Failed HIP dispatch and unverified rebuild<a class="headerlink" href="#ev-006-failed-hip-dispatch-and-unverified-rebuild" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classification</td>
+<td><code>negative-evidence</code></td>
+</tr>
+<tr>
+<td>Supports or contradicts</td>
+<td>CLM-009</td>
+</tr>
+<tr>
+<td>Collected by</td>
+<td>Kalaxy3 operator and repository qualification commands</td>
+</tr>
+<tr>
+<td>Collected at</td>
+<td>2026-12-03T20:09:00-06:00 (capture boundary; original runtime timestamps retained where supplied)</td>
+</tr>
+<tr>
+<td>Execution source</td>
+<td>Mac mini / Kubernetes / amd64-03</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>amd64-03 ROCm and controller</td>
+</tr>
+<tr>
+<td>Tool and version</td>
+<td>K3s v1.36.2+k3s1; Ollama 0.34.0; see metadata for controller versions</td>
+</tr>
+<tr>
+<td>Expected result</td>
+<td>correct compute and independently reproducible deployment</td>
+</tr>
+<tr>
+<td>Actual result</td>
+<td>partial</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>high for recorded observations, medium for unverified interpretation</td>
+</tr>
+<tr>
+<td>Sensitive data</td>
+<td>internal topology and local account labels; no credential values intended</td>
+</tr>
+<tr>
+<td>Artifact</td>
+<td>terminal-evidence.txt; supplemental-terminal-excerpts.md under markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Command, query, source, or observation</strong></p>
+<p>Captured session output and artifact named above; original source hashes retained in runtime evidence.</p>
+<p><strong>Observed result</strong></p>
+<p>7.1.1 dispatch segfault; first 7.2.1 scalar result wrong; later native vector and Kubernetes job passed. No cold reconstruction performed.</p>
+<p><strong>Interpretation</strong></p>
+<p>Later success does not explain the failed path or certify repeatability.</p>
+<h2 id="verification-and-acceptance-criteria">Verification and acceptance criteria<a class="headerlink" href="#verification-and-acceptance-criteria" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Criterion ID</th>
+<th>Requirement</th>
+<th>Test or evidence</th>
+<th>Expected</th>
+<th>Observed</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC-001</td>
+<td>Ready worker and shared services</td>
+<td>EV-001</td>
+<td>8/8</td>
+<td>8/8</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>AC-002</td>
+<td>Native GPU computation</td>
+<td>EV-003; EV-006</td>
+<td>correct vector result</td>
+<td>later native and Kubernetes vector passed</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>AC-003</td>
+<td>Basic inference outputs</td>
+<td>EV-003</td>
+<td>literal and lookup match</td>
+<td>both models match</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>AC-004</td>
+<td>Arithmetic</td>
+<td>EV-003</td>
+<td>total 396, remainder 2</td>
+<td>416/2 and 17/2</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>AC-005</td>
+<td>Full 70B GPU residency</td>
+<td>EV-003</td>
+<td>greater than 24 GiB</td>
+<td>40.94 GiB at 4096 context</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>AC-006</td>
+<td>Sustained extended allocation</td>
+<td>EV-003</td>
+<td>at least 5 min, sample below 80°C</td>
+<td>346.27 s, 62°C, 65,536 allocated</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>AC-007</td>
+<td>Cache survives replacement</td>
+<td>EV-003</td>
+<td>same PVC and model digests</td>
+<td>preserved</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>AC-008</td>
+<td>Grafana configuration parity</td>
+<td>EV-004</td>
+<td>32 panels, live config matches</td>
+<td>matched</td>
+<td>pass</td>
+</tr>
+<tr>
+<td>AC-009</td>
+<td>Numerical pricing</td>
+<td>EV-005</td>
+<td>configured and emitted rates agree</td>
+<td>mismatch</td>
+<td>fail</td>
+</tr>
+<tr>
+<td>AC-010</td>
+<td>Cold rebuild</td>
+<td>EV-006</td>
+<td>clean controller and reproducible worker</td>
+<td>not executed</td>
+<td>not-run</td>
+</tr>
+<tr>
+<td>AC-011</td>
+<td>Populated extended context and visual acceptance</td>
+<td>EV-003; EV-004</td>
+<td>test full prompt and view dashboard</td>
+<td>allocation/config only</td>
+<td>partial</td>
+</tr>
+</tbody>
+</table>
+<h3 id="functional-verification">Functional verification<a class="headerlink" href="#functional-verification" title="Permanent link">&para;</a></h3>
+<p><div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+kubectl<span class="w"> </span>-n<span class="w"> </span>ollama-amd<span class="w"> </span>get<span class="w"> </span>pod,pvc,svc<span class="w"> </span>-o<span class="w"> </span>wide
+kubectl<span class="w"> </span>-n<span class="w"> </span>ollama-amd<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/ollama-amd<span class="w"> </span>--<span class="w"> </span>ollama<span class="w"> </span>list
+kubectl<span class="w"> </span>-n<span class="w"> </span>ollama-amd<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>deploy/ollama-amd<span class="w"> </span>--<span class="w"> </span>ollama<span class="w"> </span>ps
+</code></pre></div>
+Observed: Ready, bound cache, two exact model digests, 100% GPU during loaded inference (EV-001, EV-003).</p>
+<h3 id="negative-verification">Negative verification<a class="headerlink" href="#negative-verification" title="Permanent link">&para;</a></h3>
+<p>Expected: no changes to original NVIDIA workloads during isolated deployment; reported unchanged. Arithmetic and effective pricing failed their checks. No pod restart during sustained qualification; later deliberate pod recreation demonstrated persistence.</p>
+<h2 id="idempotency-and-repeatability">Idempotency and repeatability<a class="headerlink" href="#idempotency-and-repeatability" title="Permanent link">&para;</a></h2>
+<h3 id="first-accepted-run">First accepted run<a class="headerlink" href="#first-accepted-run" title="Permanent link">&para;</a></h3>
+<p>Observed worker admission and subsequent release; successful static checks and clean implementation commit (EV-001, EV-002). The AMD model cache survived deliberate pod recreation (EV-003).</p>
+<h3 id="steady-state-rerun">Steady-state rerun<a class="headerlink" href="#steady-state-rerun" title="Permanent link">&para;</a></h3>
+<p>Not demonstrated for the whole deployment. Repeated inference and repeated validation succeeded within the bounded test. Release and destructive storage preparation are explicitly gated transitions, not unconditional reruns.</p>
+<h3 id="interpretation">Interpretation<a class="headerlink" href="#interpretation" title="Permanent link">&para;</a></h3>
+<p>Repository ownership is necessary but not sufficient to claim idempotent cold reprovisioning. Validate controller dependencies, hardware state, mount ordering, Helm effective state and admission/release sequencing before claiming repeatability.</p>
+<h2 id="security-privacy-and-evidence-handling">Security, privacy, and evidence handling<a class="headerlink" href="#security-privacy-and-evidence-handling" title="Permanent link">&para;</a></h2>
+<h3 id="security-controls">Security controls<a class="headerlink" href="#security-controls" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Repository SSH host checking, explicit host selection, qualification taint and bounded device plugin; workload consumes the extended resource rather than manual host device passthrough.</li>
+<li>AMD Ollama remains ClusterIP; no direct LAN or Internet ingress introduced. Existing API authorization model unchanged. Model endpoint requires separate review before broader exposure.</li>
+<li>OCI images pinned by SHA-256. Local kubeconfig and signing material are not included.</li>
+</ul>
+<h3 id="sensitive-material-excluded">Sensitive material excluded<a class="headerlink" href="#sensitive-material-excluded" title="Permanent link">&para;</a></h3>
+<p>No private keys, tokens, passwords, Kubernetes Secret contents or kubeconfig are intentionally packaged. Internal hostnames, LAN addresses and account label remain useful for operational evidence; repository visibility must be reviewed by the owner.</p>
+<h3 id="redactions-and-omissions">Redactions and omissions<a class="headerlink" href="#redactions-and-omissions" title="Permanent link">&para;</a></h3>
+<p>Curated capture preserved verbatim, selected earlier terminal excerpts only; full original logs remain with operator and their supplied hashes. Do not infer that original raw logs were all scanned.</p>
+<h3 id="residual-security-risk">Residual security risk<a class="headerlink" href="#residual-security-risk" title="Permanent link">&para;</a></h3>
+<p>Initial SSH fingerprint not independently checked at physical console; validate out of band. Privileged device-plugin access and unauthenticated internal model API require existing cluster trust boundary. Do not expose without reviewed controls.</p>
+<h2 id="reliability-recovery-rollback-and-rebuild">Reliability, recovery, rollback, and rebuild<a class="headerlink" href="#reliability-recovery-rollback-and-rebuild" title="Permanent link">&para;</a></h2>
+<h3 id="failure-modes">Failure modes<a class="headerlink" href="#failure-modes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Failure mode</th>
+<th>Detection</th>
+<th>Impact</th>
+<th>Recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU driver/runtime fault</td>
+<td>kernel log, HIP mismatch, runner error</td>
+<td>inference unavailable or incorrect</td>
+<td>isolate node; compare locked kernel and images; rerun native and pod tests</td>
+</tr>
+<tr>
+<td>Dedicated mount absent</td>
+<td>mountpoint check / systemd assertion</td>
+<td>agent startup blocked</td>
+<td>restore expected UUID mount; do not write to root fallback</td>
+</tr>
+<tr>
+<td>Cache deleted</td>
+<td>PVC/PV or digest mismatch</td>
+<td>model redownload</td>
+<td>recover only from verified model source and recheck digest</td>
+</tr>
+<tr>
+<td>Thermal guard breach</td>
+<td>sampled temperature &gt;=80°C</td>
+<td>qualification stops additional requests</td>
+<td>unload model, inspect cooling, verify idle recovery</td>
+</tr>
+<tr>
+<td>Cost mismatch</td>
+<td>expected vs emitted unit rates</td>
+<td>inaccurate reports</td>
+<td>keep separate defect; inspect effective agent pricing, no speculative restart</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rollback">Rollback<a class="headerlink" href="#rollback" title="Permanent link">&para;</a></h3>
+<p>Proposed operator-controlled rollback, not previously exercised: stop routing new AMD work and scale the isolated AMD deployment to zero, preserving PVC. Cordon amd64-03 and review active pods before any drain. Reapply the specific qualification taint only if required by approved recovery plan. Restore changed shared monitoring via reviewed repository rollback; do not revert unrelated work, delete PVC or remove the data LV automatically. Preserve existing NVIDIA endpoints and HA control plane. Verify eight-node state or explicitly record planned degraded capacity.</p>
+<h3 id="rebuild-procedure">Rebuild procedure<a class="headerlink" href="#rebuild-procedure" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Reconcile clean controller checkout and dependency preflight; verify BIOS, SSH host key and disk identities physically.</li>
+<li>Follow repository stages listed above, starting with the worker-only preparation and dedicated filesystem. Use pinned images, native HIP and Kubernetes allocation checks before releasing taint.</li>
+<li>Restore only reproducible model cache, check exact model digests, run inference, monitor thermals, validate shared-service convergence and evidence gates.</li>
+</ol>
+<h3 id="data-durability-and-backup-impact">Data durability and backup impact<a class="headerlink" href="#data-durability-and-backup-impact" title="Permanent link">&para;</a></h3>
+<p>Local-path has Delete reclaim policy and no replication; a 1 TiB request is not a hard quota. Pod recreation preserves PVC but node or disk loss does not. Cached models are replaceable by digest; no authoritative SAGE data should be placed there. Recovery time and point objectives not measured.</p>
+<h2 id="operational-considerations-and-observability">Operational considerations and observability<a class="headerlink" href="#operational-considerations-and-observability" title="Permanent link">&para;</a></h2>
+<h3 id="health-signals">Health signals<a class="headerlink" href="#health-signals" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Ready nodes, AMD allocatable resource, DaemonSet readiness, local data mount and PVC state.</li>
+<li><code>kalaxy3_gpu_memory_total_bytes</code>, <code>kalaxy3_gpu_memory_used_bytes</code>, <code>kalaxy3_gpu_utilization_ratio</code>, <code>kalaxy3_gpu_temperature_celsius</code>, <code>kalaxy3_gpu_power_watts</code>, <code>kalaxy3_gpu_clock_hertz</code>, <code>kalaxy3_gpu_sample_timestamp_seconds</code>.</li>
+<li>Grafana operations dashboard UID <code>kalaxy3-operations</code>; dynamic Fluent Bit coverage ratio. Kubecost numerical rate mismatch is a separate alert-worthy finding.</li>
+</ul>
+<h3 id="routine-verification">Routine verification<a class="headerlink" href="#routine-verification" title="Permanent link">&para;</a></h3>
+<p>Use existing Grafana dashboard and Prometheus with sample freshness filters; compare device/node labels and capacity. Check model digest, pod restarts, kernel faults and local mount free space.</p>
+<h3 id="capacity-performance-cost-and-sustainability">Capacity, performance, cost, and sustainability<a class="headerlink" href="#capacity-performance-cost-and-sustainability" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Capacity:</strong> 132 GiB aggregate non-pooled across GPUs, 96 GiB single AMD reservation; proven workload peak 59.70 GiB. 65,536 context allocated, not filled.</li>
+<li><strong>Performance:</strong> Qwen short API samples 75–78 tok/s, 70B sustained 5.03 tok/s; different architectures and short sample methodology prevent apples-to-apples comparison.</li>
+<li><strong>Cost:</strong> purchase $3,499.99; provisional $1,750 residual, 60 months and 65 W at $0.16/kWh, 730 h/month imply about $36.76/month host ownership estimate. Integrated GPU and NVMe already in host price; no separate GPU depreciation charged. Blended policy retained; AMD emitted $1.142818622/h is not calibrated.</li>
+<li><strong>Sustainability/power:</strong> idle GPU samples about 5–6 W, load mostly about 85 W, peak 98.142 W driver-reported; not wall power. Peak temperature 62°C within five-minute-plus bounded run, not equilibrium.</li>
+</ul>
+<h2 id="known-limitations-evidence-gaps-and-risks">Known limitations, evidence gaps, and risks<a class="headerlink" href="#known-limitations-evidence-gaps-and-risks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Description</th>
+<th>Impact</th>
+<th>Owner</th>
+<th>Due or trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GAP-001</td>
+<td>evidence-gap</td>
+<td>work_started_at not-captured; commit/capture minute only; original complete source logs not packaged</td>
+<td>exact chronology and independent replay limited</td>
+<td>operator</td>
+<td>before audit acceptance</td>
+</tr>
+<tr>
+<td>GAP-002</td>
+<td>risk</td>
+<td>both models fail arithmetic; cause unresolved</td>
+<td>model/backend confidence bounded</td>
+<td>inference owner</td>
+<td>before correctness-sensitive workloads</td>
+</tr>
+<tr>
+<td>GAP-003</td>
+<td>limitation</td>
+<td>allocated 65,536 context, not populated; full 96 GiB not exercised</td>
+<td>upper capacity/quality unproven</td>
+<td>inference owner</td>
+<td>before larger context workloads</td>
+</tr>
+<tr>
+<td>GAP-004</td>
+<td>technical-debt</td>
+<td>Kubecost ConfigMap vs effective rates mismatch</td>
+<td>financial reporting unreliable</td>
+<td>FinOps owner</td>
+<td>separate remediation</td>
+</tr>
+<tr>
+<td>GAP-005</td>
+<td>evidence-gap</td>
+<td>visual Grafana acceptance pending</td>
+<td>presentation unverified</td>
+<td>operator</td>
+<td>dashboard review</td>
+</tr>
+<tr>
+<td>GAP-006</td>
+<td>evidence-gap</td>
+<td>cold reprovisioning, clean-controller dependency reproduction and full discovered guardrails unverified</td>
+<td>repeatability not proven</td>
+<td>infrastructure owner</td>
+<td>before rebuild/acceptance</td>
+</tr>
+<tr>
+<td>GAP-007</td>
+<td>risk</td>
+<td>whole-system power estimate provisional; NVMe secondary sensor constant</td>
+<td>cost and thermal evidence incomplete</td>
+<td>operator</td>
+<td>wall power and sensor verification</td>
+</tr>
+<tr>
+<td>GAP-008</td>
+<td>evidence-gap</td>
+<td>AMD device-plugin source tag versus internal build discrepancy; original fingerprint not console-verified</td>
+<td>provenance and trust caveats</td>
+<td>infrastructure owner</td>
+<td>before next upgrade</td>
+</tr>
+<tr>
+<td>GAP-009</td>
+<td>technical-debt</td>
+<td>architecture, IP plan, deployment order and other current documentation not in captured bundle; no direct edits to those sources</td>
+<td>existing docs may still describe seven nodes or old GPU capacity</td>
+<td>documentation owner</td>
+<td>reconcile before declaring corpus convergence</td>
+</tr>
+<tr>
+<td>GAP-010</td>
+<td>evidence-gap</td>
+<td>evidence publisher, remote feature branch, PR, merge, documentation and independent retrieval on Mac Pro not yet verified</td>
+<td>knowledge convergence incomplete</td>
+<td>architecture</td>
+<td>after canonical publication</td>
+</tr>
+<tr>
+<td>GAP-011</td>
+<td>risk</td>
+<td>node-exporter live textfile patch versus next Helm render, staged dashboard contract discrepancy, transitive controller locks</td>
+<td>potential drift after reapply</td>
+<td>infrastructure owner</td>
+<td>next reconciliation</td>
+</tr>
+<tr>
+<td>GAP-012</td>
+<td>evidence-gap</td>
+<td>original capture request reconstructed, not literal historical request; reviewer pending</td>
+<td>formal review not complete</td>
+<td>architecture</td>
+<td>reviewer acceptance</td>
+</tr>
+<tr>
+<td>GAP-013</td>
+<td>limitation</td>
+<td>local-path cache not replicated or quota enforced</td>
+<td>model availability during disk failure</td>
+<td>inference owner</td>
+<td>before durable data use</td>
+</tr>
+</tbody>
+</table>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<h3 id="gpu-visible-but-inference-fails">GPU visible but inference fails<a class="headerlink" href="#gpu-visible-but-inference-fails" title="Permanent link">&para;</a></h3>
+<p><strong>Meaning:</strong> device discovery alone is insufficient. <strong>Checks:</strong> verify kernel logs, locked ROCm versions, HIP dispatch, device plugin resource and actual model residency. <strong>Recovery:</strong> isolate and compare against known-good 7.2.1 vector test; do not assume a workaround or change drivers without evidence.</p>
+<h3 id="pricing-values-installed-but-wrong-in-metrics">Pricing values installed but wrong in metrics<a class="headerlink" href="#pricing-values-installed-but-wrong-in-metrics" title="Permanent link">&para;</a></h3>
+<p><strong>Meaning:</strong> configured versus effective pricing discrepancy. <strong>Checks:</strong> compare pricing-configs, agent identity, emitted rates, expected monthly-to-hourly conversion. <strong>Recovery:</strong> separate bounded investigation; no speculative global restart.</p>
+<h3 id="publication-branch-absent">Publication branch absent<a class="headerlink" href="#publication-branch-absent" title="Permanent link">&para;</a></h3>
+<p>The captured publisher fetches the declared remote branch before committing evidence. If the feature branch has not been initialized remotely, establish it via an explicitly authorized non-force branch push before using the canonical publisher. No merge is implied.</p>
+<h2 id="freshness-revalidation-and-supersession">Freshness, revalidation, and supersession<a class="headerlink" href="#freshness-revalidation-and-supersession" title="Permanent link">&para;</a></h2>
+<h3 id="revalidate-when">Revalidate when<a class="headerlink" href="#revalidate-when" title="Permanent link">&para;</a></h3>
+<p>Kernel, firmware, ROCm, Ollama, device plugin, model digest, context defaults, GPU reservation, hardware swap, controller lock, mount, storage class, topology, telemetry rules, accounting rates or shared service configuration change; also when a regression or contradictory evidence appears.</p>
+<h3 id="scheduled-review">Scheduled review<a class="headerlink" href="#scheduled-review" title="Permanent link">&para;</a></h3>
+<p>Event-based: PR review, upgrade, rebuild, pricing remediation, and independent SAGE retrieval. No periodic job claimed.</p>
+<h3 id="supersession-rule">Supersession rule<a class="headerlink" href="#supersession-rule" title="Permanent link">&para;</a></h3>
+<p>Preserve this ID and record; set superseded and populate superseded_by only after replacement evidence is reviewed. Preserve failed paths and claims still supported.</p>
+<h2 id="final-completion-checklist-and-reviewer-acceptance">Final completion checklist and reviewer acceptance<a class="headerlink" href="#final-completion-checklist-and-reviewer-acceptance" title="Permanent link">&para;</a></h2>
+<h3 id="governance">Governance<a class="headerlink" href="#governance" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[x] Schema 1.2 metadata and record lineage prepared.</li>
+<li>[x] Claims scoped and source hashes preserved.</li>
+<li>[ ] Evidence ID uniqueness and complete repository-side validation confirmed.</li>
+<li>[ ] Reviewer approval, publication and independent discovery confirmed.</li>
+</ul>
+<h3 id="evidence">Evidence<a class="headerlink" href="#evidence" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[x] Observed and expected results separated, failed paths preserved.</li>
+<li>[x] Model digests, capacity and sustained performance recorded.</li>
+<li>[ ] Cold rebuild, arithmetic and populated context qualified.</li>
+</ul>
+<h3 id="safety-and-operations">Safety and operations<a class="headerlink" href="#safety-and-operations" title="Permanent link">&para;</a></h3>
+<ul>
+<li>[x] Rollback and recovery implications documented as proposed.</li>
+<li>[ ] Physical SSH trust, full controller portability, effective pricing, dashboard rendering and corpus reconciliation verified.</li>
+</ul>
+<h3 id="review-acceptance">Review acceptance<a class="headerlink" href="#review-acceptance" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Decision</th>
+<th>Date</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Owner</td>
+<td>Kalaxy3 architecture</td>
+<td>pending</td>
+<td>pending</td>
+<td>Operational release observed; formal package approval not inferred</td>
+</tr>
+<tr>
+<td>Reviewer</td>
+<td>pending</td>
+<td>pending</td>
+<td>pending</td>
+<td>No independent review claimed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="git-review-and-publication">Git review and publication<a class="headerlink" href="#git-review-and-publication" title="Permanent link">&para;</a></h2>
+<p>Use the canonical repository publisher from the declared feature branch:
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/dvlp/Kalaxy3
+python3<span class="w"> </span>scripts/sage/sage-publish.py<span class="w"> </span>check<span class="w"> </span>~/Downloads/kalaxy3-amd-evidence-package.zip
+python3<span class="w"> </span>scripts/sage/sage-publish.py<span class="w"> </span>publish<span class="w"> </span>~/Downloads/kalaxy3-amd-evidence-package.zip<span class="w"> </span>--push
+</code></pre></div>
+Implementation already committed; evidence-only package. The publisher requires an existing remote feature branch. No main merge, independent review or promotion is implied.</p>
+<h2 id="appendices-and-raw-artifacts">Appendices and raw artifacts<a class="headerlink" href="#appendices-and-raw-artifacts" title="Permanent link">&para;</a></h2>
+<h3 id="artifact-inventory">Artifact inventory<a class="headerlink" href="#artifact-inventory" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Path</th>
+<th>SHA-256</th>
+<th>Contains sensitive data</th>
+<th>Retention</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>terminal-evidence.txt</td>
+<td><code>markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001/terminal-evidence.txt</code></td>
+<td><code>f7022244afa2f2158b716f6f5c91ba4ccb75b8e429b6928fff0813f5f0664d18</code></td>
+<td>internal topology/metadata; no credential values intended</td>
+<td>preserve with evidence</td>
+</tr>
+<tr>
+<td>repository-evidence.md</td>
+<td><code>markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001/repository-evidence.md</code></td>
+<td><code>c1ec07776966b208c6dfa6923459601a01d8f868e323bb5ffddfde10438342d9</code></td>
+<td>internal topology/metadata; no credential values intended</td>
+<td>preserve with evidence</td>
+</tr>
+<tr>
+<td>generation-brief.md</td>
+<td><code>markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001/generation-brief.md</code></td>
+<td><code>c4dd6c96d95105d1f14d06450c5167e5fe88a4b795be8b7e10dbce670a83052e</code></td>
+<td>internal topology/metadata; no credential values intended</td>
+<td>preserve with evidence</td>
+</tr>
+<tr>
+<td>input-bundle-manifest.json</td>
+<td><code>markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001/input-bundle-manifest.json</code></td>
+<td><code>1b04d232230822bc96c99f77d30e0687ea5a3c84bca29031845125b34116db61</code></td>
+<td>internal topology/metadata; no credential values intended</td>
+<td>preserve with evidence</td>
+</tr>
+<tr>
+<td>source-input-bundle.sha256.txt</td>
+<td><code>markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001/source-input-bundle.sha256.txt</code></td>
+<td><code>5e56a0e6b1305188c85f22984c86ffa8b351be0ece06100586abcc57958c92e5</code></td>
+<td>internal topology/metadata; no credential values intended</td>
+<td>preserve with evidence</td>
+</tr>
+<tr>
+<td>supplemental-terminal-excerpts.md</td>
+<td><code>markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001/supplemental-terminal-excerpts.md</code></td>
+<td><code>18510f6c30046038ba22a42eda429c10c2ab26ec1847f61efb707ce160da3694</code></td>
+<td>internal topology/metadata; no credential values intended</td>
+<td>preserve with evidence</td>
+</tr>
+<tr>
+<td>runtime-evidence.json</td>
+<td><code>markdown/evidence-artifacts/SAGE-K3-INFERENCE-20261203-001/runtime-evidence.json</code></td>
+<td><code>413de82513e9dab17f88940a94e7aee2150079e09be64ddece4227a2ea1e1a45</code></td>
+<td>internal topology/metadata; no credential values intended</td>
+<td>preserve with evidence</td>
+</tr>
+</tbody>
+</table>
+<h3 id="additional-notes">Additional notes<a class="headerlink" href="#additional-notes" title="Permanent link">&para;</a></h3>
+<p>The captured objective is preserved verbatim in generation-brief.md; it is explicitly a reconstructed objective. Input bundle hashes identify the captured authority files; they do not establish that all original local logs were included. Runtime evidence JSON is parsed from the curated terminal artifact, not a new test. Supplemental excerpts derive from earlier supplied session output. Canonical source docs are not present; the new record supplies discoverable facts but does not silently rewrite prior documentation. Independent Mac Pro retrieval remains an acceptance checkpoint.</p>
+<hr />
+<p class="sage-content-updated"><strong>Last content updated:</strong> 2026-12-03</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

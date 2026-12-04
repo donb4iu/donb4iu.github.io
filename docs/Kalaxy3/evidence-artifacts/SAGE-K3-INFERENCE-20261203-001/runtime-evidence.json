@@ -1,0 +1,462 @@
+{
+  "candidate": {
+    "status": "candidate-not-promoted",
+    "worker": "amd64-03",
+    "base_commit": "dd6e3b72f59621e5194c0a3184e89d563ff5ecf5",
+    "live": {
+      "ready_nodes": [
+        "amd64-01",
+        "amd64-02",
+        "amd64-03",
+        "arm64-01",
+        "arm64-02",
+        "arm64-03",
+        "arm64-04",
+        "arm64-05"
+      ],
+      "daemonset_ready": {
+        "metallb-speaker": 8,
+        "metallb-frr-k8s": 8,
+        "kubecost-network-costs": 8,
+        "kube-prometheus-stack-prometheus-node-exporter": 8
+      },
+      "qualification_taint_removed": true,
+      "dashboard_config_matches": true
+    },
+    "qualification": {
+      "models": [
+        {
+          "name": "qwen3-coder:30b-a3b-q4_K_M",
+          "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+          "tests": [
+            {
+              "test": "literal",
+              "expected": {
+                "status": "ready",
+                "count": 3
+              },
+              "actual": {
+                "status": "ready",
+                "count": 3
+              },
+              "passed": true
+            },
+            {
+              "test": "lookup",
+              "expected": {
+                "code": 22
+              },
+              "actual": {
+                "code": 22
+              },
+              "passed": true
+            },
+            {
+              "test": "arithmetic",
+              "expected": {
+                "total": 396,
+                "remainder": 2
+              },
+              "actual": {
+                "total": 416,
+                "remainder": 2
+              },
+              "passed": false
+            }
+          ],
+          "residency_bytes": 18866430279,
+          "hardware_memory_used_bytes": 19373547520.0
+        },
+        {
+          "name": "llama3.1:70b-instruct-q4_K_M",
+          "digest": "711a9e8463afd8edd580debd3b5c521521ebe55ba95bb80d576f4149969e07c6",
+          "tests": [
+            {
+              "test": "literal",
+              "expected": {
+                "status": "ready",
+                "count": 3
+              },
+              "actual": {
+                "status": "ready",
+                "count": 3
+              },
+              "passed": true
+            },
+            {
+              "test": "lookup",
+              "expected": {
+                "code": 22
+              },
+              "actual": {
+                "code": 22
+              },
+              "passed": true
+            },
+            {
+              "test": "arithmetic",
+              "expected": {
+                "total": 396,
+                "remainder": 2
+              },
+              "actual": {
+                "total": 17,
+                "remainder": 2
+              },
+              "passed": false
+            }
+          ],
+          "residency_bytes": 43490192916,
+          "hardware_memory_used_bytes": 43961184256.0
+        }
+      ],
+      "sustained": {
+        "passed": true,
+        "persistence_passed": true,
+        "wall_seconds": 346.26942368783057,
+        "generated_tokens": 1536,
+        "generation_seconds": 305.621548,
+        "tokens_per_second": 5.02582363727835,
+        "peak_temperature_celsius": 62.0,
+        "peak_memory_gib": 59.69573211669922,
+        "context_allocated": 65536,
+        "peak_reported_power_watts": 98.142,
+        "samples": [
+          {
+            "clock_hertz": 600000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 154939392.0,
+            "power_watts": 5.342,
+            "sample_timestamp_seconds": 1796283277.57668,
+            "temperature_celsius": 27.0,
+            "utilization_ratio": 0.0
+          },
+          {
+            "clock_hertz": 604000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 154939392.0,
+            "power_watts": 6.438,
+            "sample_timestamp_seconds": 1796283308.580043,
+            "temperature_celsius": 27.0,
+            "utilization_ratio": 0.0
+          },
+          {
+            "clock_hertz": 2767000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64092168192.0,
+            "power_watts": 85.079,
+            "sample_timestamp_seconds": 1796283339.623266,
+            "temperature_celsius": 46.0,
+            "utilization_ratio": 1.0
+          },
+          {
+            "clock_hertz": 2690000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64092868608.0,
+            "power_watts": 85.162,
+            "sample_timestamp_seconds": 1796283370.621569,
+            "temperature_celsius": 51.0,
+            "utilization_ratio": 0.99
+          },
+          {
+            "clock_hertz": 2730000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64092868608.0,
+            "power_watts": 85.01,
+            "sample_timestamp_seconds": 1796283401.615883,
+            "temperature_celsius": 54.0,
+            "utilization_ratio": 1.0
+          },
+          {
+            "clock_hertz": 710000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64093569024.0,
+            "power_watts": 9.733,
+            "sample_timestamp_seconds": 1796283432.566495,
+            "temperature_celsius": 41.0,
+            "utilization_ratio": 0.05
+          },
+          {
+            "clock_hertz": 2717000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64094633984.0,
+            "power_watts": 85.003,
+            "sample_timestamp_seconds": 1796283463.618679,
+            "temperature_celsius": 57.0,
+            "utilization_ratio": 1.0
+          },
+          {
+            "clock_hertz": 2707000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64095334400.0,
+            "power_watts": 85.026,
+            "sample_timestamp_seconds": 1796283494.612155,
+            "temperature_celsius": 58.0,
+            "utilization_ratio": 1.0
+          },
+          {
+            "clock_hertz": 2703000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64095334400.0,
+            "power_watts": 85.044,
+            "sample_timestamp_seconds": 1796283525.609648,
+            "temperature_celsius": 59.0,
+            "utilization_ratio": 1.0
+          },
+          {
+            "clock_hertz": 2812000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64096395264.0,
+            "power_watts": 98.142,
+            "sample_timestamp_seconds": 1796283556.617865,
+            "temperature_celsius": 60.0,
+            "utilization_ratio": 1.0
+          },
+          {
+            "clock_hertz": 2698000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64096395264.0,
+            "power_watts": 85.022,
+            "sample_timestamp_seconds": 1796283587.6132,
+            "temperature_celsius": 60.0,
+            "utilization_ratio": 1.0
+          },
+          {
+            "clock_hertz": 2696000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64097099776.0,
+            "power_watts": 85.059,
+            "sample_timestamp_seconds": 1796283618.6106,
+            "temperature_celsius": 61.0,
+            "utilization_ratio": 1.0
+          },
+          {
+            "clock_hertz": 2692000000.0,
+            "memory_total_bytes": 103079215104.0,
+            "memory_used_bytes": 64097804288.0,
+            "power_watts": 85.044,
+            "sample_timestamp_seconds": 1796283649.621929,
+            "temperature_celsius": 62.0,
+            "utilization_ratio": 1.0
+          }
+        ]
+      }
+    },
+    "metrics": {
+      "gpu_capacity_gib": {
+        "amd64-03": 96.0,
+        "amd64-02": 12.0,
+        "amd64-01": 24.0
+      },
+      "cost_series": {
+        "node_total_hourly_cost": [
+          {
+            "node": "amd64-01",
+            "value": 0.031600189270019535
+          },
+          {
+            "node": "amd64-02",
+            "value": 0.031631064483642585
+          },
+          {
+            "node": "arm64-01",
+            "value": 0.15872240357589723
+          },
+          {
+            "node": "arm64-02",
+            "value": 0.15872343799972535
+          },
+          {
+            "node": "arm64-03",
+            "value": 0.15872343799972535
+          },
+          {
+            "node": "arm64-04",
+            "value": 0.15872343799972535
+          },
+          {
+            "node": "arm64-05",
+            "value": 0.15872343799972535
+          },
+          {
+            "node": "amd64-03",
+            "value": 1.1428186220359802
+          }
+        ],
+        "node_cpu_hourly_cost": [
+          {
+            "node": "amd64-01",
+            "value": 0.000874
+          },
+          {
+            "node": "amd64-02",
+            "value": 0.001314
+          },
+          {
+            "node": "arm64-01",
+            "value": 0.031611
+          },
+          {
+            "node": "arm64-02",
+            "value": 0.031611
+          },
+          {
+            "node": "arm64-03",
+            "value": 0.031611
+          },
+          {
+            "node": "arm64-04",
+            "value": 0.031611
+          },
+          {
+            "node": "arm64-05",
+            "value": 0.031611
+          },
+          {
+            "node": "amd64-03",
+            "value": 0.031611
+          }
+        ],
+        "node_ram_hourly_cost": [
+          {
+            "node": "amd64-01",
+            "value": 0.000168
+          },
+          {
+            "node": "amd64-02",
+            "value": 0.000253
+          },
+          {
+            "node": "arm64-01",
+            "value": 0.004237
+          },
+          {
+            "node": "arm64-02",
+            "value": 0.004237
+          },
+          {
+            "node": "arm64-03",
+            "value": 0.004237
+          },
+          {
+            "node": "arm64-04",
+            "value": 0.004237
+          },
+          {
+            "node": "arm64-05",
+            "value": 0.004237
+          },
+          {
+            "node": "amd64-03",
+            "value": 0.004237
+          }
+        ],
+        "node_gpu_hourly_cost": [
+          {
+            "node": "amd64-01",
+            "value": 0.0
+          },
+          {
+            "node": "amd64-02",
+            "value": 0.0
+          },
+          {
+            "node": "arm64-01",
+            "value": 0.0
+          },
+          {
+            "node": "arm64-02",
+            "value": 0.0
+          },
+          {
+            "node": "arm64-03",
+            "value": 0.0
+          },
+          {
+            "node": "arm64-04",
+            "value": 0.0
+          },
+          {
+            "node": "arm64-05",
+            "value": 0.0
+          },
+          {
+            "node": "amd64-03",
+            "value": 0.0
+          }
+        ]
+      }
+    },
+    "source_sha256": {
+      "kalaxy3-ollama-amd-resume.json": "4db4d5f33d1a9577c01aa651dea9a0223bbcff7aeed29bb47c52d92485e16d9a",
+      "kalaxy3-amd-sustained.json": "f97be12196bba98a930d21498824175604ec43a096f4ad7173d8af95f61123c1",
+      "kalaxy3-amd-admission-finalize.log": "d47e527bab109f364fc0f1e722b8d276b62df7462410ae0cc6dac3e73f1024df",
+      "kalaxy3-gpu-telemetry-parity.log": "3f40253eb6f20872ad3c73e260af4d577d734da23bf4089d40072d07c4b99418",
+      "kalaxy3-dashboard-parity.log": "5cc518e55f60a49e90974575c07019fd103a0b0edfe6b3923a05f65bcdba3bdc",
+      "kalaxy3-kubecost-resume.log": "bb77091c94776ebfa1e57f749f88ecf88298c6424271945ac02bb1d30b461f60"
+    },
+    "open": [
+      "Arithmetic correctness: both models failed; cause unresolved.",
+      "65,536 context allocated, not populated.",
+      "Grafana visual acceptance pending.",
+      "Kubecost numerical reconciliation pending.",
+      "Whole-system power estimate provisional.",
+      "Cold reprovisioning and governance publication not qualified."
+    ]
+  },
+  "pricing": {
+    "configmap": {
+      "CPU": "0.84309342",
+      "RAM": "0.16180581",
+      "GPU": "0.00000000",
+      "storage": "0.00076190",
+      "customPricesEnabled": "true"
+    },
+    "expected_cpu_hourly": 0.0011549224931506849,
+    "expected_ram_hourly": 0.00022165179452054794,
+    "status": "numerical-reconciliation-open",
+    "observed_agent_image": "icr.io/ibm-finops/agent:v1.0.20",
+    "prior_observation": "Configured prices differ from emitted node rates. Root cause not established."
+  },
+  "image_locks": {
+    "amd-platforms.json": {
+      "schema_version": "1.0",
+      "device_plugin": {
+        "version": "1.31.0.12",
+        "architecture": "linux-amd64",
+        "reference": "docker.io/rocm/k8s-device-plugin@sha256:6437c74f6566e5d11c20c42369fca7194315943aea91f7bd6c98de1b19caf117"
+      },
+      "qualification_image": {
+        "version": "7.2.1",
+        "architecture": "linux-amd64",
+        "reference": "docker.io/rocm/dev-ubuntu-24.04@sha256:3db551c4e1229aac1857ac44fcb6141bb749f41348eb572452f11279153c13c3"
+      }
+    },
+    "ollama-amd-platforms.json": {
+      "schema_version": "1.0",
+      "image": {
+        "version": "0.34.0",
+        "source_tag": "0.34.0-rocm",
+        "reference": "docker.io/ollama/ollama@sha256:3cf915694aa2f7c18f3426432b729f9c047f9a3070a8574c197ac39a60647762"
+      },
+      "placement": {
+        "target_node": "amd64-03"
+      },
+      "storage": {
+        "class_name": "local-path",
+        "size": "1Ti"
+      },
+      "service": {
+        "namespace": "ollama-amd",
+        "api_port": 11434
+      }
+    }
+  },
+  "inventory_cost_usd": 3499.99,
+  "scope": "Operational infrastructure qualification; not promotion",
+  "open_publication_work": [
+    "Canonical infrastructure documentation reconciliation",
+    "Governed package validation and publication",
+    "Independent knowledge retrieval on Mac Pro"
+  ]
+}
