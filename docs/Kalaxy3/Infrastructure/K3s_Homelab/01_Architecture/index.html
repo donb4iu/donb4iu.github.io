@@ -973,6 +973,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#documentation-access-current-architecture-and-historical-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation access — current architecture and historical context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#initial-topology" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2977,6 +2988,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#documentation-access-current-architecture-and-historical-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentation access — current architecture and historical context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#initial-topology" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3080,6 +3102,15 @@
 
 
 <h1 id="kalaxy3-k3s-architecture">Kalaxy3 K3s Architecture<a class="headerlink" href="#kalaxy3-k3s-architecture" title="Permanent link">&para;</a></h1>
+<h2 id="documentation-access-current-architecture-and-historical-context">Documentation access — current architecture and historical context<a class="headerlink" href="#documentation-access-current-architecture-and-historical-context" title="Permanent link">&para;</a></h2>
+<p><strong>Evidence as of December 4, 2026.</strong> Kalaxy3 was a rebuild, not an in-place migration of a running Kalaxy2 cluster. The Architect confirmed that Kalaxy2's dedicated MetalLB-backed nginx service provided local documentation access before Cloudflare was available. The service is absent from the observed Kalaxy3 inventory; it was probably not rebuilt, but no explicit retirement decision or contemporaneous migration baseline has been recovered. Older references to that local access mechanism are historical, not current deployment instructions. The old <code>kalaxy3.io</code> name did not resolve from the MacBook Pro on December 4; the original address and mapping remain unverified. No requirement to recreate that endpoint has been established.</p>
+<p>Current documentation delivery uses two paths from canonical Markdown and MkDocs:</p>
+<ul>
+<li>Public static publication: <a href="https://donb4iu.github.io/docs/Kalaxy3/">GitHub Pages</a>.</li>
+<li>Protected SAGE experience: <a href="https://sage.donb4iu.com/">sage.donb4iu.com</a> through Cloudflare Access and Tunnel, shared Traefik ingress (<code>192.168.2.20</code>), and <code>documentation/sage-experience</code> (ClusterIP <code>10.43.3.126:80</code>). Two nginx replicas were Ready on <code>amd64-01</code> and <code>amd64-03</code>; no dedicated documentation LoadBalancer or <code>kalaxy3.io</code> standard Ingress was observed.</li>
+</ul>
+<p>PR #66 corrected the protected-main publication workflow; PR #67 resolved the existing overlapping ConfigMap mount failure. The deployed image remains the immutable artifact promoted by workflow #380 from stage #377, not a rebuild of PR #67. The operator verified access to a protected standards page. Current GitHub Pages content freshness and independent editorial review remain outstanding.</p>
+<p>See <a href="../../../operations/kalaxy3-documentation-access-architecture-reconciliation-evidence/">documentation access architecture reconciliation evidence</a> for the historical clarification, runtime evidence, source revisions and limitations. This subsection supersedes older local documentation access instructions for the observed Kalaxy3 cluster; it does not establish the freshness of the rest of this architecture page.</p>
 <h2 id="initial-topology">Initial topology<a class="headerlink" href="#initial-topology" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>Mac Mini (.8)                 NFS server (.7)
 Ansible controller            /export/nfs-hdd
@@ -3151,7 +3182,7 @@ depends on the final server/drive layout and must be tested before important dat
 stored. NFS remains a separate single-server dependency and therefore needs its own
 backup and recovery plan.</p>
 <hr />
-<p class="sage-content-updated"><strong>Last content updated:</strong> 2026-07-10</p>
+<p class="sage-content-updated"><strong>Last content updated:</strong> 2026-12-04</p>
 
 
 

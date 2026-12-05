@@ -1,0 +1,128 @@
+Evidence cutoff: 2026-12-04 America/Chicago.
+Source type: bounded excerpts from operator-provided evidence; not independent attestation.
+
+Architect statements (December 4):
+"it was so we could have local access to nginx before we had cloudflare"
+"right we probably did not build that part when we migrate kalaxy2 to kalaxy3 - butthe evidence should say that"
+"the diff would be good if we knew it but kalaxy2 did not exist during kalaxy3 build so it would just be documentation trailing"
+
+Historical source: July 14 Kalaxy2 workflow capture kalaxy2_build_publish(2).yml. GitHub Pages target docs/Kalaxy2; multi-architecture donb4iu/mynginx_docs publication and Helm APP_VERSION update. Original revision not recovered.
+
+Source: Pasted text(20261205-044441).txt
+SHA-256: 0557d2333b3841cb89820ace882ff5209d675ddde01f3d5c17abfc709d2bab83
+Selected lines (original transcript):
+
+1: NAMESPACE         NAME                                             TYPE           CLUSTER-IP      EXTERNAL-IP    PORT(S)                         AGE    SELECTOR
+2: default           kubernetes                                       ClusterIP      10.43.0.1       <none>         443/TCP                         144d   <none>
+3: documentation     sage-experience                                  ClusterIP      10.43.3.126     <none>         80/TCP                          111d   app.kubernetes.io/name=sage-experience
+4: external-access   cloudflared-metrics                              ClusterIP      10.43.55.228    <none>         2000/TCP                        111d   app.kubernetes.io/name=cloudflared
+14: kube-system       traefik                                          LoadBalancer   10.43.227.120   192.168.2.20   80:32476/TCP,443:30462/TCP      144d   app.kubernetes.io/instance=traefik-kube-system,app.kubernetes.io/name=traefik
+56: NAMESPACE         NAME                                       READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS                                            IMAGES                                                                                                   SELECTOR
+57: documentation     sage-experience                            2/2     2            2           111d   nginx                                                 docker.io/donb4iu/mynginx_docs@sha256:cf3350e178ecae962c4a57bdcaa07ff4572d026da6ad573a458f92c2dfbaba50   app.kubernetes.io/name=sage-experience
+58: external-access   cloudflared                                2/2     2            2           111d   cloudflared                                           cloudflare/cloudflared:2026.8.2                                                                          app.kubernetes.io/name=cloudflared
+86: NAMESPACE       NAME              CLASS     HOSTS              ADDRESS        PORTS   AGE
+87: documentation   sage-experience   traefik   sage.donb4iu.com   192.168.2.20   80      111d
+
+Source: Pasted text(20261205-041354).txt
+SHA-256: 584e082ec259f25ce12766bc58589974225949bafa61979cf724d1d81de7312e
+Selected lines (original transcript):
+
+12: configuration_source=2a298e481b35aa51bde500d441db0dc173040b5f
+13: configuration_main=08684c938f80e93c9cef8110661a296b06cd84ba
+14: image_source=263e98c0dd51ac50a228649344f0edebbacb25a4
+15: configuration_only_delta=PASS
+16: promotion_evidence=PASS
+150: TASK [Atomically reconcile declared Deployment spec using JSON merge patch] ****
+151: changed: [arm64-01]
+152: 
+153: TASK [Wait for SAGE experience rollout] ****************************************
+154: ok: [arm64-01]
+155: 
+156: TASK [Remove all rendered non-secret runtime material] *************************
+157: changed: [arm64-01]
+158: 
+159: PLAY RECAP *********************************************************************
+160: arm64-01                   : ok=21   changed=4    unreachable=0    failed=0    skipped=19   rescued=0    ignored=0
+161: 
+162: deployment "sage-experience" successfully rolled out
+163: deployment_digest=PASS
+164: image=docker.io/donb4iu/mynginx_docs@sha256:cf3350e178ecae962c4a57bdcaa07ff4572d026da6ad573a458f92c2dfbaba50
+165: sage-experience-5b884ff79c-tr4rg amd64-01 sha256:cf3350e178ecae962c4a57bdcaa07ff4572d026da6ad573a458f92c2dfbaba50
+166: sage-experience-5b884ff79c-xhf8z amd64-03 sha256:cf3350e178ecae962c4a57bdcaa07ff4572d026da6ad573a458f92c2dfbaba50
+167: replicas_and_projected_volume=PASS
+168: projection_files_on_both_replicas=PASS
+169: NAME              READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                                                                                   SELECTOR
+170: sage-experience   2/2     2            2           111d   nginx        docker.io/donb4iu/mynginx_docs@sha256:cf3350e178ecae962c4a57bdcaa07ff4572d026da6ad573a458f92c2dfbaba50   app.kubernetes.io/name=sage-experience
+171: NAME                         DESIRED   CURRENT   READY   AGE
+172: sage-experience-59d9497cd8   0         0         0       100d
+173: sage-experience-5b884ff79c   2         2         2       32s
+174: sage-experience-5f565c8c8f   0         0         0       49d
+175: sage-experience-5fb57bdb64   0         0         0       47d
+176: sage-experience-6d45b6dd84   0         0         0       20h
+177: sage-experience-6d5d7f748d   0         0         0       111d
+178: NAME                               READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+179: sage-experience-5b884ff79c-tr4rg   1/1     Running   0          19s   10.42.4.133   amd64-01   <none>           <none>
+180: sage-experience-5b884ff79c-xhf8z   1/1     Running   0          31s   10.42.7.10    amd64-03   <none>           <none>
+333: PLAY RECAP *********************************************************************
+334: arm64-01                   : ok=24   changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0
+335: localhost                  : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+336: 
+337: runtime_validation=PASS
+
+Complete service namespace/name/type projection from inventory lines 2–55 (derived, preserves negative-evidence coverage):
+default kubernetes ClusterIP
+documentation sage-experience ClusterIP
+external-access cloudflared-metrics ClusterIP
+headlamp headlamp LoadBalancer
+kube-system kube-dns ClusterIP
+kube-system kube-prometheus-stack-coredns ClusterIP
+kube-system kube-prometheus-stack-kube-controller-manager ClusterIP
+kube-system kube-prometheus-stack-kube-etcd ClusterIP
+kube-system kube-prometheus-stack-kube-proxy ClusterIP
+kube-system kube-prometheus-stack-kube-scheduler ClusterIP
+kube-system kube-prometheus-stack-kubelet ClusterIP
+kube-system metrics-server ClusterIP
+kube-system traefik LoadBalancer
+kubecost kubecost-aggregator ClusterIP
+kubecost kubecost-finopsagent ClusterIP
+kubecost kubecost-frontend LoadBalancer
+kubecost kubecost-local-store ClusterIP
+kubecost kubecost-network-costs ClusterIP
+longhorn-system longhorn-admission-webhook ClusterIP
+longhorn-system longhorn-backend ClusterIP
+longhorn-system longhorn-frontend ClusterIP
+longhorn-system longhorn-recovery-backend ClusterIP
+metallb-system frr-k8s-webhook-service ClusterIP
+metallb-system metallb-webhook-service ClusterIP
+minio minio-api LoadBalancer
+minio minio-console LoadBalancer
+minio minio-headless ClusterIP
+observability alertmanager-operated ClusterIP
+observability kube-prometheus-stack-alertmanager ClusterIP
+observability kube-prometheus-stack-grafana LoadBalancer
+observability kube-prometheus-stack-kube-state-metrics ClusterIP
+observability kube-prometheus-stack-operator ClusterIP
+observability kube-prometheus-stack-prometheus ClusterIP
+observability kube-prometheus-stack-prometheus-node-exporter ClusterIP
+observability loki ClusterIP
+observability loki-gateway ClusterIP
+observability loki-gateway-exporter ClusterIP
+observability loki-headless ClusterIP
+observability loki-memberlist ClusterIP
+observability prometheus-operated ClusterIP
+ollama-amd ollama-amd ClusterIP
+ollama ollama LoadBalancer
+ollama ollama-3090-poc ClusterIP
+ollama ollama-headless ClusterIP
+ollama ollama-pi-poc ClusterIP
+openwebui openwebui LoadBalancer
+sage-runtime sage-runtime ClusterIP
+sage-trust sage-openbao ClusterIP
+sage-trust sage-openbao-active ClusterIP
+sage-trust sage-openbao-internal ClusterIP
+sage-trust sage-openbao-standby ClusterIP
+sage sage-neo4j ClusterIP
+sage sage-neo4j-admin ClusterIP
+sage sage-neo4j-lb-neo4j LoadBalancer
+
+Controller DNS/HTTP observation 2026-12-05 04:46:19 UTC: kalaxy3.io curl (6) Could not resolve host; sage.donb4iu.com HTTP/2 302 Cloudflare Access; donb4iu.github.io HTTP/2 200 GitHub.com. Operator verified https://sage.donb4iu.com/standards/kalaxy3-sage-evidence-retrieval-process/. No authentication headers retained.
