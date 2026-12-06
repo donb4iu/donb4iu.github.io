@@ -1,0 +1,192 @@
+{
+  "record_kind": "candidate external engineering analysis; not a new canonical schema",
+  "version": 1,
+  "recorded_at": "2026-12-05T17:48:19-06:00",
+  "author": "persistent LLM, GPT-6.2",
+  "architect_disposition": "Radar-first selected in working conversation (yes make it so); governed admission and individual mutation gates remain applicable",
+  "target": "80/20 RACI-driven collaboration with both SAGE evidence/context machinery and qualified Radar operational visibility",
+  "source_baseline": "c3c6b6a94f940ffc4792e86844139390a00caa7a",
+  "architect_proof_commit": "cc4c3f21e53972155072b125af6e4b2b0834f807",
+  "confidence": "low",
+  "confidence_basis": [
+    "Captured source precedes PR 69 and PR 70; no full latest-source or live reconciliation by author.",
+    "Observed repeated restoration rework and operator interactions, but no normalized task-level effort baseline.",
+    "Radar upstream chart documentation establishes candidate capabilities, not local runtime acceptance.",
+    "Gap estimates are judgmental active contributor-hours, not benchmarked productivity or elapsed time."
+  ],
+  "alternatives": {
+    "machinery_first": {
+      "sequence": [
+        "essential collaboration machinery",
+        "Radar",
+        "common target acceptance"
+      ],
+      "active_hours": 94,
+      "active_hours_range": [
+        60,
+        150
+      ],
+      "overall_size": "XL",
+      "elapsed_days": null,
+      "cost_currency_amount": null
+    },
+    "radar_first": {
+      "sequence": [
+        "bounded read-only Radar",
+        "remaining collaboration machinery",
+        "common target acceptance"
+      ],
+      "active_hours": 70,
+      "active_hours_range": [
+        40,
+        120
+      ],
+      "overall_size": "L",
+      "elapsed_days": null,
+      "cost_currency_amount": null
+    }
+  },
+  "gaps": [
+    {
+      "id": "G01",
+      "capability": "Radar shared read-only visibility",
+      "prior_art": "Upstream Radar Helm chart; existing protected UI and Helm/Ansible patterns",
+      "remaining_work_or_uncertainty": "Qualify pinned chart/image, least-privilege RBAC, authenticated LAN access and useful topology; no new CNI",
+      "machinery_first_hours": 9,
+      "radar_first_hours": 12,
+      "ordering_hypothesis": "Earlier delegated engineering could reduce Radar effort; first delivery bears current coordination overhead.",
+      "confidence": "low"
+    },
+    {
+      "id": "G02",
+      "capability": "Semantic operational evidence",
+      "prior_art": "scripts/sage/sage_evidence_retrieval.py; existing evidence retrieval process",
+      "remaining_work_or_uncertainty": "Exercise representative queries; connect minimal Radar evidence only where existing acquisition cannot supply it",
+      "machinery_first_hours": 9,
+      "radar_first_hours": 6,
+      "ordering_hypothesis": "Earlier Radar observations may reduce manual source reconciliation.",
+      "confidence": "low"
+    },
+    {
+      "id": "G03",
+      "capability": "Fresh role invocation and context",
+      "prior_art": "scripts/sage/llm_role_invocation.py; role-agent checkpoint; fresh readiness standard",
+      "remaining_work_or_uncertainty": "Demonstrate role-specific, revision-bound context without persistent chat; choose model on task evidence",
+      "machinery_first_hours": 11,
+      "radar_first_hours": 8,
+      "ordering_hypothesis": "Operational evidence can reduce context discovery and diagnosis; model selection remains a reasoning task.",
+      "confidence": "low"
+    },
+    {
+      "id": "G04",
+      "capability": "Fresh contribution integration",
+      "prior_art": "scripts/sage/workflows/fresh_candidate_generation.py",
+      "remaining_work_or_uncertainty": "Exercise existing generation and admission end to end; patch only reproduced integration failures",
+      "machinery_first_hours": 14,
+      "radar_first_hours": 10,
+      "ordering_hypothesis": "Concrete operational evidence may reduce speculative integration and rework.",
+      "confidence": "low"
+    },
+    {
+      "id": "G05",
+      "capability": "Persistent participant boundary",
+      "prior_art": "scripts/sage/persistent_entry_authority.py; markdown/standards/sage-persistent-agent-admission-v1.md",
+      "remaining_work_or_uncertainty": "Verify current enforcement at applicable entry points; separate participant behavior from missing software",
+      "machinery_first_hours": 14,
+      "radar_first_hours": 10,
+      "ordering_hypothesis": "Visibility may make deviations easier to detect; early persistent dependence remains a risk.",
+      "confidence": "low"
+    },
+    {
+      "id": "G06",
+      "capability": "Independent assessment and signing",
+      "prior_art": "PRs 61, 64, 69; Architect proof PR 70; Auditor SA and deny-all policy observed",
+      "remaining_work_or_uncertainty": "Establish independent execution and custody; qualify Auditor assessment, signing and actual required receipt enforcement",
+      "machinery_first_hours": 16,
+      "radar_first_hours": 12,
+      "ordering_hypothesis": "Operational observations may reduce manual evidence preparation; independence itself is unchanged.",
+      "confidence": "low"
+    },
+    {
+      "id": "G07",
+      "capability": "Durable Architect configuration",
+      "prior_art": "PR 70; local runtime qualification",
+      "remaining_work_or_uncertainty": "Reconcile placement, identity, edge exception and login recovery through existing lifecycle; no repeat signature test",
+      "machinery_first_hours": 6,
+      "radar_first_hours": 4,
+      "ordering_hypothesis": "Shared operational visibility may reduce diagnosis; no custody or policy shortcut.",
+      "confidence": "low"
+    },
+    {
+      "id": "G08",
+      "capability": "Project and participation visibility",
+      "prior_art": "scripts/sage/sage_participation_observatory.py; PRs 48/49; existing project and feedback mechanisms",
+      "remaining_work_or_uncertainty": "Demonstrate recorded milestones, qualified role outcomes and minimal actual-versus-prediction reporting",
+      "machinery_first_hours": 13,
+      "radar_first_hours": 6,
+      "ordering_hypothesis": "Radar supplies one common operational view; no assumption it supplies project/RACI evidence itself.",
+      "confidence": "low"
+    },
+    {
+      "id": "G09",
+      "capability": "Analytical ownership and calibration",
+      "prior_art": "sage-continuous-improvement-policy.json; prior candidate estimates",
+      "remaining_work_or_uncertainty": "Use available participants to produce and compare estimates; record unresolved RACI ownership without making it a prerequisite",
+      "machinery_first_hours": 2,
+      "radar_first_hours": 2,
+      "ordering_hypothesis": "Same work in both sequences; no new analytics service or role assignment assumed.",
+      "confidence": "low"
+    }
+  ],
+  "assumptions": [
+    "Existing software is reused wherever possible; unknown integration readiness is not proof of missing implementation.",
+    "Both alternatives deliver the same target, with equivalent required controls.",
+    "Active hours aggregate distinct work packages, including validation and coordination; not calendar hours.",
+    "AMD and NVIDIA are candidates; task-fit evidence controls selection, not hardware availability.",
+    "Radar is not an engineering workflow engine or independent auditor."
+  ],
+  "known_unknowns": [
+    "Actual runtime integration of fresh roles and current enforcement coverage.",
+    "Independent Auditor custody and real receipt gate status.",
+    "Radar local release/chart/image security and integration compatibility.",
+    "Actual attributable labor, GPU energy, cost, delay exposure and elapsed duration.",
+    "Which RACI participant owns ongoing analytics; no new role assigned."
+  ],
+  "failure_conditions": [
+    "Radar cannot be safely exposed in read-only form or provides no useful incremental visibility.",
+    "Radar-first causes unbounded machinery rework or bypasses mandatory controls.",
+    "Original forecast is overwritten or counterfactual treated as actual."
+  ],
+  "selected": "radar_first",
+  "first_milestone_acceptance": [
+    "Version and image provenance verified; repository-managed Helm/Ansible lifecycle.",
+    "Authenticated LAN-only UI; ClusterIP; no public tunnel.",
+    "Read-only at RBAC and UI/API boundaries; no secret reads, mutations, exec or forwarding; MCP disabled until separately qualified.",
+    "Useful topology and workload view demonstrated, costs and limitations captured; rollback known."
+  ],
+  "actuals": null,
+  "measurement_plan": {
+    "per_gap": [
+      "active contributor hours",
+      "elapsed duration",
+      "operator interactions",
+      "rework hours",
+      "observed cost when attributable",
+      "evidence and disposition"
+    ],
+    "compare": "preserve version 1; compare actuals only for selected path using same units; classify error using existing continuous-improvement policy; unselected path remains unobserved",
+    "unknown_values": "null; no estimated money without basis"
+  },
+  "backlog_candidates": [
+    "Persistent LLM repeated misattribution of analytics/workflow ownership to SAGE: classify cause after observed evidence, not an automatic software requirement.",
+    "Unresolved analytical RACI ownership and temporal opportunity-cost intake: defer separate implementation.",
+    "Any retrieval or cost attribution gaps discovered in execution: record and prioritize after comparison."
+  ],
+  "external_sources": [
+    "https://github.com/skyhook-io/radar",
+    "https://github.com/skyhook-io/radar/blob/main/deploy/helm/radar/README.md",
+    "https://github.com/skyhook-io/radar/blob/main/docs/configuration.md",
+    "https://artifacthub.io/packages/helm/skyhook/radar/1.20.3"
+  ],
+  "release_candidate": "1.20.3 (published chart candidate, not an approved or asserted latest release)"
+}
