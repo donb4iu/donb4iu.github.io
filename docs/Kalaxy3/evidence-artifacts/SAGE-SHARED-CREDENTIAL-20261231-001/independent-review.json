@@ -1,0 +1,115 @@
+{
+  "endpoint": "https://openwebui.kalaxy3.home.arpa/ollama",
+  "connection": 2,
+  "worker": "amd64-03",
+  "model": "qwen3.5:122b",
+  "model_digest": "8b9d11d807c57feb1e2ecb0d6cbf40334c37dcc3523bed5540af4f927f112a37",
+  "candidate_diff_sha256": "8ee05f08079f824460adc6f1931ee5419ad85440ecd204eb8fbe940e206dcfb2",
+  "review": {
+    "security": {
+      "rating": "High",
+      "strengths": [
+        "Ephemeral pods with strict security contexts (non-root, read-only fs, dropped capabilities).",
+        "Short-lived OpenBao tokens (300s TTL) with specific audience binding.",
+        "NetworkPolicies restrict ingress/egress to OpenBao and DNS only.",
+        "ServiceAccounts configured with automountServiceAccountToken: false.",
+        "Secrets never logged or stored in Git (no_log: true, stdout filtering).",
+        "CA certificate pinning verifies transport trust."
+      ],
+      "weaknesses": [
+        "Hardcoded local paths for sensitive files (KUBECONFIG, CA, PKI) reduce portability and increase risk if local environment is compromised.",
+        "configure-review-custody.py writes custody receipts to local disk (pki.WORK) which may not be encrypted.",
+        "sage-review.py makes outbound HTTPS calls to a hardcoded OpenWebUI endpoint, exposing runner network context."
+      ]
+    },
+    "least_privilege": {
+      "rating": "High",
+      "strengths": [
+        "OpenBao policies are read-only on specific KV paths.",
+        "OpenBao roles bound to specific ServiceAccounts and Namespaces.",
+        "NetworkPolicies enforce zero-trust between namespaces (minio, sage-trust, sage-review).",
+        "Token policies explicitly disable default policies."
+      ],
+      "weaknesses": [
+        "ServiceAccount creation requires cluster-admin or namespace-level permissions, which are assumed available."
+      ]
+    },
+    "correctness": {
+      "rating": "High",
+      "strengths": [
+        "Uses kubectl apply --server-side for idempotent resource reconciliation.",
+        "Ownership labels (kalaxy3.io/managed-by) prevent conflicts with external resources.",
+        "verify_live function ensures retrieved credentials match existing Kubernetes Secrets to prevent drift.",
+        "Unit tests cover pod scope, data contracts, and cleanup logic."
+      ],
+      "weaknesses": [
+        "configure-review-custody.py relies on interactive getpass, which may fail in non-interactive CI/CD pipelines."
+      ]
+    },
+    "recoverability": {
+      "rating": "Medium",
+      "strengths": [
+        "Documentation includes recovery steps (restore OpenBao snapshot, reconcile resources).",
+        "OpenBao Raft snapshots are referenced for state restoration.",
+        "Scripts verify CA and cluster ID before proceeding."
+      ],
+      "weaknesses": [
+        "Recovery depends on the availability of the local CA pin and KUBECONFIG.",
+        "No automated rollback mechanism if credential retrieval fails mid-deployment."
+      ]
+    },
+    "idempotency": {
+      "rating": "High",
+      "strengths": [
+        "Server-side apply ensures repeated runs do not duplicate resources.",
+        "Ownership checks reject resources not managed by this system.",
+        "Ephemeral pods are created with unique names and deleted in finally blocks."
+      ],
+      "weaknesses": [
+        "verify_live logic intentionally fails if credentials drift, preventing idempotent re-runs until manual intervention."
+      ]
+    },
+    "observability": {
+      "rating": "Medium",
+      "strengths": [
+        "Unit tests provided for core logic.",
+        "Clear status messages (PASS/FAIL) printed to stdout/stderr.",
+        "Receipts generated with SHA256 hashes for audit trails."
+      ],
+      "weaknesses": [
+        "No integration with centralized logging or OpenBao audit logs within the script.",
+        "No metrics exported for retrieval success rates or latency."
+      ]
+    },
+    "resource_allocation": {
+      "rating": "High",
+      "strengths": [
+        "Ephemeral pods have low resource requests (10m CPU, 32MiB RAM).",
+        "Short activeDeadlineSeconds (300s) prevents zombie pods.",
+        "No permanent workloads or new ingress controllers introduced."
+      ],
+      "weaknesses": [
+        "None significant."
+      ]
+    },
+    "material_blockers": [
+      "Hardcoded file paths (KUBECONFIG, CA, PKI) prevent execution in environments differing from the author's setup.",
+      "NetworkPolicy support is required by the CNI; clusters without NetworkPolicy support will fail.",
+      "OpenBao and OpenWebUI endpoints must be reachable and correctly configured at specific URLs.",
+      "configure-review-custody.py requires manual interaction (getpass) for initial key deposit."
+    ],
+    "nonblocking_findings": [
+      "verify_live prevents automatic credential rotation; manual intervention is required if secrets drift.",
+      "sage-review.py relies on a specific model (qwen3.5:122b) and digest; changes require script updates.",
+      "Local disk usage for PKI and receipts assumes secure local storage."
+    ],
+    "unverified_assumptions": [
+      "OpenBao is running and accessible at https://sage-openbao.sage-trust.svc:8200.",
+      "The local CA pin matches the cluster's OpenBao transport CA.",
+      "The KUBECONFIG file exists at the hardcoded relative path.",
+      "The OpenWebUI endpoint is reachable from the runner's network.",
+      "The Kubernetes cluster supports NetworkPolicies.",
+      "The qwen3.5:122b model is available on the OpenWebUI instance."
+    ]
+  }
+}
